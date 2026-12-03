@@ -1,0 +1,165 @@
+/* Had To Be There - prototype screen layouts (art direction v2, "the independent label").
+   Link order: tokens.css, base.css, this file, prototype.css. Tokens only (no raw hex, no raw palette in components).
+   Composition: one idea per section, big Tilt Warp headlines, Paper/Fog grounds, 2px Ink lines, one hard offset shadow
+   (primary button + preview tee only). Sulphur is a FILL only: primary button, wordmark bar, one tape per screen, halftone.
+   Tee mockups and customer artwork are never tinted, filtered, blended or overlaid. One breakpoint: 48em. */
+
+/* ---------- Type guards ---------- */
+h1, h2, .t-display, .price, .price-row__amount { font-synthesis: none; } /* Tilt Warp ships 400 only: never faux bold */
+h1, h2 { overflow-wrap: break-word; }
+
+/* ---------- House art (inlined SVGs; their <style> blocks are replaced by these role-token rules) ---------- */
+.hb-l { fill: none; stroke: var(--color-border); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hb-f, .hb-s { fill: var(--color-decor-accent); }
+.hb-k { fill: var(--color-text); }
+.hb-p { fill: var(--color-bg); }
+/* State scenes (<img>, decorative next to a heading that carries the message) */
+.scene { width: 12rem; height: auto; }
+.scene--sm { width: 8rem; }
+
+/* ---------- Header: see v3.css ---------- */
+.header__count {
+  min-width: 1.5rem; padding: 0 var(--space-2); text-align: center;
+  background: var(--color-inverse-bg); color: var(--color-on-inverse); /* Ink chip: Sulphur is kept for button, bar, tape */
+  font-size: var(--text-small); line-height: var(--lh-small); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums;
+}
+.steps__name { font-weight: var(--weight-regular); color: var(--color-text-muted); margin-left: var(--space-1); }
+
+/* ---------- Page rhythm ---------- */
+.page { padding-top: var(--space-8); }
+.page-head > * + * { margin-top: var(--space-3); }
+.page-head__sub { color: var(--color-text); }
+.section-title { margin-bottom: var(--space-8); }
+.back-link { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap-min); }
+.policy { max-width: var(--measure); } /* 16px body size on purpose: policy is never small print */
+.list-plain > * + * { margin-top: var(--space-2); }
+.date-line { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-small); line-height: var(--lh-small); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+
+/* Sticky bar inner keeps content aligned with the page column */
+.sticky-bar__inner { max-width: var(--content-max); margin: 0 auto; }
+.sticky-bar__inner > * + * { margin-top: var(--space-2); }
+.sticky-bar .policy { font-size: var(--text-body); }
+.sticky-bar { z-index: 3; }
+.page .sticky-bar { margin-inline: calc(-1 * var(--page-gutter)); } /* mobile: edge to edge */
+/* Short viewports and 200% zoom: release sticky so nothing covers content */
+@media (max-height: 31em) { .sticky-bar, .shirt-layout__preview { position: static; } }
+/* Focus not obscured by sticky parts (2.4.11) */
+html:has(.sticky-bar) { scroll-padding-bottom: 11rem; }
+
+/* ---------- 1 Landing: moved to v3.css ---------- */
+
+/* ---------- 2 Create: one big input, plain labels, no character ---------- */
+.mode { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.mode .segmented__item, .mode .segmented__label { width: 100%; }
+#panel-words textarea.field__control { min-height: 10rem; }
+.upload { min-height: 12rem; }
+.photo-ready { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3); background: var(--color-surface); border: var(--border-width) solid var(--color-border); }
+.photo-ready__body { flex: 1; min-width: 0; }
+.photo-ready__status { display: flex; gap: var(--space-1); align-items: center; color: var(--color-success); font-weight: var(--weight-bold); }
+.upload__icon { color: var(--color-text); }
+.upload__button { font-weight: var(--weight-bold); color: var(--color-link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.looks__legend { font-size: var(--text-h3); line-height: var(--lh-h3); margin-bottom: var(--space-1); }
+.looks__hint { margin-bottom: var(--space-4); }
+.looks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#mod-msg > .scene { margin-bottom: var(--space-3); }
+
+/* ---------- 3 Your designs ---------- */
+.page-head--scene { display: grid; gap: var(--space-4); justify-items: start; }
+.page-head--scene .page-head__text > * + * { margin-top: var(--space-3); }
+.input-summary { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3); background: var(--color-decor); }
+.input-summary__thumb { width: 3rem; height: 3rem; object-fit: cover; background: var(--color-surface); }
+.results { display: grid; gap: var(--space-3); }
+/* Mobile: horizontal cards so all 3 designs fit on about one screen; desktop: 3 columns */
+.results .option__body { flex-direction: row; align-items: center; gap: var(--space-3); }
+.results .option__thumb { width: 9rem; flex: none; }
+.results .result-card__meta { display: flex; flex-direction: column; gap: var(--space-1); align-self: stretch; justify-content: flex-start; padding: var(--space-2) var(--space-2) calc(var(--tap-min) + var(--space-2)) 0; }
+.results .result-card__enlarge { top: auto; bottom: var(--space-2); right: var(--space-2); }
+.results--earlier .option__thumb { width: 7rem; }
+.blocked-note { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--text-small); line-height: var(--lh-small); }
+.again { display: grid; gap: var(--space-3); justify-items: start; }
+
+/* ---------- 4 Your tee: the tee is the biggest image on any screen; everything beside it is plain ---------- */
+.shirt-layout { display: grid; gap: var(--space-4); grid-template-areas: "title" "preview" "options"; }
+.shirt-layout__title { grid-area: title; }
+.shirt-layout__title > * + * { margin-top: var(--space-2); }
+.shirt-layout__preview { grid-area: preview; position: sticky; top: 0; z-index: 2; background: var(--color-bg); padding-block: var(--space-2) var(--space-3); }
+.shirt-layout__options { grid-area: options; }
+.shirt-layout .mockup { height: clamp(10rem, 32vh, 20rem); display: flex; justify-content: center; padding: var(--space-3); }
+.shirt-layout .mockup .shirt-art { height: 100%; }
+/* The one card with Ink outline + hard shadow (preview tee card) */
+.mockup--preview { border: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-hard); margin-right: var(--space-1); }
+html:has(.shirt-layout__preview) { scroll-padding-top: calc(clamp(10rem, 32vh, 20rem) + var(--space-8)); }
+.price-block > * + * { margin-top: var(--space-2); }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+
+/* ---------- 5 Bag / 6 Checkout / 7 Confirmed: plain, one column on mobile ---------- */
+.two-col { display: grid; gap: var(--space-8); }
+.summary-card > * + * { margin-top: var(--space-3); }
+.line-item__title { font-family: var(--font-text); font-size: var(--text-body); line-height: var(--lh-body); font-weight: var(--weight-bold); }
+.line-item__price { font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+.line-item__body > * + * { margin-top: var(--space-2); }
+.line-item__actions .btn--text { padding-inline: 0; }
+.addsize { padding: var(--space-4); background: var(--color-decor); }
+.addsize > * + * { margin-top: var(--space-3); }
+.notice__art { width: 3rem; height: auto; flex: none; margin-left: auto; align-self: flex-end; }
+.empty-state { justify-items: start; }
+.empty-state .scene { width: 15rem; }
+.order-summary summary { display: flex; justify-content: space-between; align-items: center; min-height: var(--tap-min); cursor: pointer; font-weight: var(--weight-bold); color: var(--color-link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.order-summary[open] summary { margin-bottom: var(--space-3); }
+.dl-rows > div { display: flex; justify-content: space-between; gap: var(--space-3); }
+.dl-rows dt { color: var(--color-text-muted); }
+.dl-rows dd { font-variant-numeric: tabular-nums; }
+.dl-rows > div + div { margin-top: var(--space-2); }
+.field__control--note { min-height: 6rem; }
+
+/* Confirmed: the delivery date is the Mega moment; Doris runs in the corner */
+.confirm-hero { display: grid; gap: var(--space-3); }
+.confirm-hero__art { width: 11rem; justify-self: end; }
+.confirm-hero__date { margin-bottom: var(--space-2); }
+.confirm-hero__title { font-size: var(--text-h2); line-height: var(--lh-h2); }
+.confirm__body { max-width: var(--content-max); }
+.actions { display: grid; gap: var(--space-3); }
+
+/* ---------- Wide: one step at 768px (DS rule) ---------- */
+@media (min-width: 48em) {
+  .header__inner { min-height: 5rem; }
+
+  .page { padding-top: var(--space-12); }
+  .page .sticky-bar { margin-inline: 0; }
+
+
+
+
+  .create-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+  .create-layout .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sticky-bar__inner--wide { max-width: var(--content-max-wide); display: flex; flex-direction: column; align-items: flex-end; }
+  .sticky-bar__inner--wide > * { width: min(100%, 22rem); }
+
+  .page-head--scene { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-8); }
+  .results { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .results .option__body { flex-direction: column; align-items: stretch; }
+  .results .option__thumb { width: 100%; }
+  .results .result-card__meta { padding-bottom: 0; }
+  .results .result-card__enlarge { top: var(--space-3); right: var(--space-3); bottom: auto; }
+  .results--earlier { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 40rem; }
+  .results--earlier .option__thumb { width: 100%; }
+
+  .shirt-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); grid-template-areas: "preview title" "preview options"; column-gap: var(--space-12); align-items: start; grid-template-rows: auto 1fr; }
+  .shirt-layout__preview { top: var(--space-4); padding: 0 var(--space-1) var(--space-1) 0; }
+  html:has(.shirt-layout__preview) { scroll-padding-top: var(--space-6); }
+  .shirt-layout .mockup { height: auto; padding: var(--space-10); }
+  .shirt-layout .mockup .shirt-art { height: auto; width: 100%; max-width: 34rem; }
+  .shirt-layout .sticky-bar { position: static; padding-inline: 0; border-top: 0; background: transparent; }
+
+  .two-col { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: var(--space-12); }
+  .two-col__aside { position: sticky; top: var(--space-4); }
+  .two-col > .two-col__main { grid-column: 1; grid-row: 1 / span 2; }
+  .two-col > .two-col__aside { grid-column: 2; grid-row: 1; }
+  .two-col > .sticky-bar { grid-column: 2; grid-row: 2; align-self: start; position: static; padding: 0; border-top: 0; background: transparent; }
+  .order-summary summary { display: none; }
+
+  .confirm-hero { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-8); align-items: end; }
+  .confirm-hero__art { grid-column: 2; grid-row: 1 / span 3; width: 18rem; align-self: start; }
+  .confirm-hero > :not(.confirm-hero__art) { grid-column: 1; }
+  .actions { grid-template-columns: auto auto; justify-content: start; }
+}

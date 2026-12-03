@@ -1,0 +1,157 @@
+/* Had To Be There - design tokens v3 ("Unofficial merch"). Source of truth: the 2 Dec 2026 homepage brief + brand/wordmark notes in prototype/README.md.
+   Four colours only: Cobalt, Pink, White, Ink. One dominant colour field per section. Garment and artwork colours are never tinted.
+   Fonts actually implemented: Bricolage Grotesque (700-800, display + wordmark) and DM Sans (400/500, text). Both OFL, from Google Fonts.
+   PP Right Grotesk is installed on the design machine but a web licence is not confirmed, so it is NOT used. ABC Diatype is not available.
+   Contrast (WCAG 2.x, checked 2 Dec 2026): ink/white 17.9 · white/cobalt 5.7 · cobalt/white 5.7 · ink/pink 7.0 · grey #5C5C5C/white 6.7.
+   Forbidden text pairs: ink on cobalt (3.1), white on pink (2.6), grey on pink (2.6), pink on cobalt (2.2). */
+@import url("fonts.css");
+
+:root {
+  /* Palette (raw) */
+  --ink: #171717;
+  --white: #FFFFFF;
+  --cobalt: #3155EF;
+  --cobalt-deep: #2140C8;   /* hover/pressed of cobalt only */
+  --pink: #FF6EBD;
+  --pink-deep: #F24FA8;     /* hover/pressed of pink only */
+  --mist: #F3F3F1;          /* quiet panel behind garments in the creator; not a section colour */
+  --grey-600: #5C5C5C;      /* secondary text on white/mist only */
+  --line: rgba(23, 23, 23, .16);
+  --error: #C0262D;         /* on white 5.6 */
+
+  /* Colour roles */
+  --color-bg: var(--white);
+  --color-surface: var(--white);
+  --color-text: var(--ink);
+  --color-text-muted: var(--grey-600);
+  --color-action: var(--cobalt);              /* primary action on white */
+  --color-action-hover: var(--cobalt-deep);
+  --color-on-action: var(--white);            /* 5.7 */
+  --color-on-action-hover: var(--white);
+  --color-action-alt: var(--pink);            /* primary action on cobalt */
+  --color-action-alt-hover: var(--white);
+  --color-on-action-alt: var(--ink);          /* 7.0 */
+  --color-link: var(--ink);
+  --color-link-hover: var(--cobalt);
+  --color-success: var(--ink);
+  --color-warning: var(--ink);
+  --color-error: var(--error);
+  --color-inverse-bg: var(--cobalt);
+  --color-on-inverse: var(--white);
+  --color-on-inverse-muted: var(--white);
+  --color-accent-on-inverse: var(--pink);     /* shapes only on cobalt, never text */
+  --color-tag-bg: var(--pink);
+  --color-on-tag: var(--ink);
+  --color-border-input: var(--ink);
+  --color-border: var(--line);
+  --color-selected: var(--cobalt);
+  --color-decor: var(--mist);
+  --color-decor-accent: var(--pink);
+  --surface-cobalt: var(--cobalt);
+  --surface-pink: var(--pink);
+
+  /* Focus: 3px ring + 2px gap. Ink on white/mist/pink; white on cobalt (set by .on-cobalt). */
+  --focus-color: var(--ink);
+  --focus-gap-color: var(--white);
+  --focus-width: 3px;
+  --focus-gap: 2px;
+  --focus-ring: 0 0 0 var(--focus-gap) var(--focus-gap-color), 0 0 0 calc(var(--focus-gap) + var(--focus-width)) var(--focus-color);
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --font-text: "DM Sans", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-label: var(--font-text);
+  --font-heading: var(--font-display);
+  --font-body: var(--font-text);
+  --display-stretch: "wdth" 100, "opsz" 96;
+  --display-stretch-mega: "wdth" 96, "opsz" 96;
+
+  /* Mobile scale (375). Heaviest weight only on short statements. */
+  --text-display: clamp(2.75rem, 12.4vw, 3.5rem);  --lh-display: 0.92;   /* hero: 46px at 375 */
+  --text-h1: 2.125rem;       --lh-h1: 2.25rem;     /* 34/36 */
+  --text-h2: 2.25rem;        --lh-h2: 2.375rem;    /* 36/38 section statements */
+  --text-h3: 1.25rem;        --lh-h3: 1.5rem;      /* 20/24 card titles, Bricolage 800 */
+  --text-body: 1rem;         --lh-body: 1.5rem;
+  --text-small: 0.875rem;    --lh-small: 1.25rem;
+  --text-button: 1.0625rem;  --lh-button: 1.5rem;
+  --text-price: 1.5rem;      --lh-price: 1.75rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heading: 800;
+  --weight-display: 800;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.025em;
+  --measure: 62ch;
+
+  /* Spacing (4px base; unchanged) */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-20: 5rem;    /* 80: section gap mobile */
+  --space-40: 10rem;   /* 160: section gap desktop */
+  --page-gutter: var(--space-5); /* 20 mobile margin */
+  --section-gap: var(--space-20);
+
+  /* Radii: soft, chat-like. Buttons and inputs 10px, cards 16px. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* Borders: thin rules organise; heavy only for selection */
+  --border-width: 1px;         /* rules, dividers, tiles */
+  --border-width-strong: 2px;  /* inputs and secondary buttons */
+  --border-width-heavy: 3px;   /* selected state in the creator */
+
+  /* No hard offset shadows in v3. One soft lift for floating sheets only. */
+  --shadow-soft: 0 12px 32px rgba(23, 23, 23, .14);
+  --shadow-hard: none;
+  --offset: 0px;
+
+  /* Motion: default + the one signature moment (route draws itself, then the print settles) */
+  --duration-micro: 120ms;
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-back: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --reveal-draw: 1400ms;      /* hero: the shortcut route draws itself */
+  --reveal-print: 420ms;      /* then the print fades/settles into the cotton */
+  --bag-bump: 360ms;          /* bag count pops once when an item lands */
+
+  /* Targets and layout */
+  --tap-min: 2.75rem;
+  --tap-target-min: 1.5rem;
+  --content-max: 40rem;
+  --content-max-wide: 76rem;
+}
+
+@media (min-width: 48em) {
+  :root {
+    --text-display: clamp(3.75rem, 7.2vw, 6.25rem);  --lh-display: 0.9;
+    --text-h1: 3rem;           --lh-h1: 3.125rem;
+    --text-h2: clamp(2.75rem, 5.6vw, 4.75rem);  --lh-h2: 1;
+    --text-h3: 1.5rem;         --lh-h3: 1.75rem;
+    --text-body: 1.0625rem;    --lh-body: 1.6rem;
+    --text-price: 1.75rem;     --lh-price: 2rem;
+    --page-gutter: var(--space-10);
+    --section-gap: var(--space-20);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-micro: 0.01ms; --duration-fast: 0.01ms; --duration-base: 0.01ms; --duration-slow: 0.01ms;
+    --reveal-draw: 0.01ms; --reveal-print: 0.01ms; --bag-bump: 0.01ms;
+  }
+}

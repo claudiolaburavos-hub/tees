@@ -1,0 +1,432 @@
+/* Had To Be There - base + components (art direction v2). Tokens only (see tokens.css). Link tokens.css first, then this file.
+   Naming: .block, .block__element, .block--modifier. State via attributes: [disabled], [aria-busy="true"],
+   [aria-invalid="true"], [aria-checked="true"], [aria-current="step"], .is-selected, .is-soldout.
+   No component names a font family or a font axis: use --font-display / --font-text / --font-label and --display-stretch (currently "normal"). */
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body, h1, h2, h3, p, ul, ol, figure, fieldset, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* ---------- Base elements ---------- */
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  font-weight: var(--weight-regular);
+}
+h1, h2, .t-display, .t-price {
+  font-family: var(--font-display); font-weight: var(--weight-heading);
+  font-variation-settings: var(--display-stretch); letter-spacing: var(--tracking-heading);
+}
+/* Mega: hero only. Real text in the DOM; uppercase via CSS. Max 3 lines mobile, ~12 characters per line. */
+.t-display {
+  font-size: var(--text-display); line-height: var(--lh-display); font-weight: var(--weight-display);
+  font-variation-settings: var(--display-stretch-mega); letter-spacing: var(--tracking-display); text-transform: uppercase;
+}
+h1 { font-size: var(--text-h1); line-height: var(--lh-h1); }
+h2 { font-size: var(--text-h2); line-height: var(--lh-h2); }
+h3 { font-family: var(--font-text); font-size: var(--text-h3); line-height: var(--lh-h3); font-weight: var(--weight-bold); }
+.t-caps { text-transform: uppercase; } /* H1 with 5 words or fewer only */
+p { max-width: var(--measure); }
+.t-small { font-size: var(--text-small); line-height: var(--lh-small); }
+.t-muted { color: var(--color-text-muted); } /* Graphite: light surfaces only */
+.on-ink .t-muted { color: var(--color-on-inverse-muted); }
+.t-price { font-size: var(--text-price); line-height: var(--lh-price); }
+.t-num, .price, .tape, .badge-date { font-variant-numeric: tabular-nums; }
+
+/* Links: Ink, underlined 2px, offset 3px. Hover adds a Sulphur highlight bar behind the text (Ink text on Sulphur 13.1); underline stays. */
+a { color: var(--color-link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--color-link-hover); background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 0.5em no-repeat; }
+.on-ink a:hover { background: none; color: var(--color-accent-on-inverse); }
+
+/* Focus ring (all interactive elements; never removed).
+   Light surfaces (Paper, Fog, White, Sulphur): 3px Ink outline, 2px offset (offset shows the surface behind, so the "gap" adapts).
+   Ink surfaces (.on-ink, footer, inverse notice): 3px Sulphur outline. outline also survives forced-colors. */
+:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-gap); }
+.on-ink, .footer, .notice--inverse, .sheet-backdrop--ink { --focus-color: var(--pink); --focus-gap-color: var(--ink); }
+.on-ink { background: var(--color-inverse-bg); color: var(--color-on-inverse); }
+.on-ink a { color: var(--color-on-inverse); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* Fieldset legends sit inside the content box (float trick) so a programmatic focus ring on the fieldset never runs through the legend. */
+fieldset > legend { float: left; width: 100%; padding: 0; margin-bottom: var(--space-2); }
+fieldset > legend + * { clear: both; }
+fieldset:focus-visible { padding: var(--space-2); margin: calc(-1 * var(--space-2)); }
+
+/* Standalone links (not inside running text): >= 24px target (WCAG 2.5.8). Inline links in paragraphs stay plain <a>. */
+.link, .error-summary a { display: inline-flex; align-items: center; min-height: var(--tap-target-min); padding-block: var(--space-1); }
+.skip-link { position: absolute; left: var(--space-2); top: -4rem; background: var(--color-surface); border: var(--border-width) solid var(--color-border); padding: var(--space-3) var(--space-4); z-index: 100; }
+.skip-link:focus { top: var(--space-2); }
+
+/* ---------- Signature utilities ---------- */
+/* Misregistered offset: a flat Sulphur block sits --offset down-right of the element's Ink outline. Never inside or over customer artwork;
+   use behind a card/tile/bar, on Paper or Fog only. */
+.offset-fill { position: relative; isolation: isolate; border: var(--border-width) solid var(--color-border); }
+.offset-fill::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-decor-accent);
+  transform: translate(var(--offset), var(--offset));
+}
+/* Halftone: Sulphur dot screen at 45deg, ~6px pitch, decor only. Text never sits on it: put text on a solid .halftone__plate. */
+.halftone {
+  background-color: var(--white);
+  background-image:
+    radial-gradient(circle at center, var(--halftone-dot) var(--halftone-radius), transparent calc(var(--halftone-radius) + 0.4px)),
+    radial-gradient(circle at center, var(--halftone-dot) var(--halftone-radius), transparent calc(var(--halftone-radius) + 0.4px));
+  background-size: var(--halftone-pitch) var(--halftone-pitch);
+  background-position: 0 0, calc(var(--halftone-pitch) / 2) calc(var(--halftone-pitch) / 2);
+}
+.halftone__plate { background: var(--color-bg); color: var(--color-text); padding: var(--space-4); border: var(--border-width) solid var(--color-border); }
+/* Hard shadow: primary button and preview tee card only */
+.shadow-hard { box-shadow: var(--shadow-hard); }
+
+/* ---------- Layout helpers ---------- */
+.page { max-width: var(--content-max); margin: 0 auto; padding: var(--space-4) var(--page-gutter) var(--space-16); }
+.page--wide { max-width: var(--content-max-wide); }
+.stack > * + * { margin-top: var(--space-4); }
+.stack--lg > * + * { margin-top: var(--space-8); }
+.stack--sm > * + * { margin-top: var(--space-2); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.grid-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.card { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-soft); }
+.divider { border: 0; border-top: var(--border-width) solid var(--color-decor); margin: var(--space-4) 0; }
+/* Sticky bottom action bar (screens 2-5). Page needs bottom padding >= bar height. */
+.sticky-bar {
+  position: sticky; bottom: 0; background: var(--color-bg);
+  padding: var(--space-3) var(--page-gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+  border-top: var(--border-width) solid var(--color-border);
+}
+@media (min-width: 48em) { .grid-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.grid-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 30em) { .grid-cards--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Button ---------- */
+/* Primary: Sulphur fill, 2px Ink border (mandatory on light), Ink label, hard 4px shadow. Hover inverts (Ink fill, Sulphur label). Press sits on its shadow. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--tap-min); min-width: var(--tap-min); padding: var(--space-3) var(--space-6);
+  border: var(--border-width) solid transparent; border-radius: var(--radius-sm);
+  font-family: var(--font-label); font-size: var(--text-button); line-height: var(--lh-button); font-weight: var(--weight-bold);
+  text-decoration: none; text-align: center; background: transparent; color: var(--color-text);
+  transition: background-color var(--duration-micro) var(--ease), color var(--duration-micro) var(--ease), transform var(--duration-micro) var(--ease), box-shadow var(--duration-micro) var(--ease);
+}
+.btn:hover { background-image: none; }
+.btn--block { display: flex; width: 100%; }
+.btn--primary { background: var(--color-action); color: var(--color-on-action); border-color: var(--color-border); box-shadow: var(--shadow-hard); }
+.btn--primary:hover { background: var(--color-action-hover); color: var(--color-on-action-hover); }
+.btn--primary:active { transform: translate(4px, 4px); box-shadow: none; }
+/* Secondary: Ink fill, Paper label. Hover inverts to Paper fill, Ink label. */
+.btn--secondary { background: var(--color-inverse-bg); color: var(--color-on-inverse); border-color: var(--color-border); }
+.btn--secondary:hover { background: var(--color-bg); color: var(--color-text); }
+.btn--secondary:active { background: var(--color-decor); color: var(--color-text); }
+/* Text button: link style */
+.btn--text { padding-inline: var(--space-2); color: var(--color-link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.btn--text:hover { background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 0.5em no-repeat; }
+/* Disabled: aria-disabled preferred so the reason stays focusable/readable; pair with .btn__reason text. Graphite on Fog 5.5. */
+.btn[disabled], .btn[aria-disabled="true"] { cursor: not-allowed; background: var(--color-decor); color: var(--color-text-muted); border: var(--border-width) dashed var(--color-text-muted); box-shadow: none; transform: none; }
+.btn--text[disabled], .btn--text[aria-disabled="true"] { background: transparent; border-color: transparent; }
+/* Loading: set aria-busy="true"; label text changes ("Creating..."); spinner is static dots if reduced motion */
+.btn[aria-busy="true"] { cursor: progress; background: var(--color-action-hover); color: var(--color-on-action-hover); border-color: var(--color-border); }
+.btn--secondary[aria-busy="true"] { background: var(--color-decor); color: var(--color-text); }
+.btn__spinner { width: 1em; height: 1em; border: var(--border-width) solid currentColor; border-right-color: transparent; border-radius: var(--radius-round); animation: spin 0.8s linear infinite; }
+.btn__reason { margin-top: var(--space-2); font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); text-align: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Field: text field, textarea ---------- */
+.field { display: block; }
+.field__label { display: block; font-weight: var(--weight-bold); margin-bottom: var(--space-1); }
+.field__hint { display: block; font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.field__control {
+  display: block; width: 100%; min-height: var(--tap-min); padding: var(--space-3);
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width) solid var(--color-border-input); border-radius: var(--radius-sm);
+  font-size: var(--text-body); line-height: var(--lh-body); /* >=16px: no iOS zoom */
+}
+textarea.field__control { min-height: 7.5rem; resize: vertical; }
+.field__control:hover { box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--color-border-input); }
+.field__control[disabled] { background: var(--color-decor); color: var(--color-text-muted); border-style: dashed; cursor: not-allowed; }
+.field__control[aria-invalid="true"], .field--error .field__control { border-color: var(--color-error); border-width: var(--border-width-heavy); padding: calc(var(--space-3) - 1px); }
+.field__counter { display: block; text-align: right; font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); margin-top: var(--space-1); font-variant-numeric: tabular-nums; }
+.field__error { display: flex; gap: var(--space-2); margin-top: var(--space-2); color: var(--color-error); font-size: var(--text-small); line-height: var(--lh-small); font-weight: var(--weight-bold); }
+.field__error::before { content: "\26A0"; /* warning sign: icon + words, not colour alone */ }
+
+/* ---------- Upload drop zone ---------- */
+.upload {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 9rem; padding: var(--space-6); text-align: center;
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width) dashed var(--color-border-input); border-radius: var(--radius-sm);
+}
+.upload:hover, .upload.is-dragover { background: var(--color-decor); }
+.upload[aria-disabled="true"] { background: var(--color-decor); color: var(--color-text-muted); cursor: not-allowed; }
+.upload--error { border-style: solid; border-color: var(--color-error); border-width: var(--border-width-heavy); }
+.upload__preview { display: flex; gap: var(--space-3); align-items: center; width: 100%; text-align: left; }
+.upload__thumb { width: 4.5rem; height: 4.5rem; object-fit: cover; border-radius: var(--radius-sm); }
+.upload__input { position: absolute; width: 1px; height: 1px; opacity: 0; } /* real <input type=file> inside <label class="upload">; keep focusable */
+.upload:focus-within { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-gap); }
+
+/* ---------- Chip (idea chips; filter-style toggles) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: var(--space-2) var(--space-4);
+  background: var(--color-surface); color: var(--color-text); border: var(--border-width) solid var(--color-border-input);
+  border-radius: var(--radius-sm); font-weight: var(--weight-medium); font-size: var(--text-body);
+}
+.chip:hover { background: var(--color-decor); }
+.chip:active { background: var(--color-bg); }
+.chip[aria-pressed="true"], .chip.is-selected { background: var(--color-inverse-bg); color: var(--color-on-inverse); }
+.chip[aria-pressed="true"]::before, .chip.is-selected::before { content: "\2713"; } /* tick: not colour alone */
+.chip[disabled] { background: var(--color-decor); color: var(--color-text-muted); border: var(--border-width) dashed var(--color-text-muted); cursor: not-allowed; }
+
+/* ---------- Option: radio-style cards (style picker, design pick). Selected = 3px Ink border + tick + words, never colour alone ---------- */
+.option-group { border: 0; padding: 0; }
+.option-group__legend { font-weight: var(--weight-bold); margin-bottom: var(--space-2); padding: 0; }
+.option { position: relative; display: block; }
+.option__input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } /* native radio, visually hidden, covers the card */
+.option__body {
+  display: flex; flex-direction: column; gap: var(--space-2); height: 100%; padding: var(--space-3);
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width) solid var(--color-border-input); border-radius: var(--radius-sm);
+}
+.option__thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); background: var(--color-decor); } /* Fog backdrop; never tint artwork */
+.option__title { font-weight: var(--weight-bold); }
+.option__desc { font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); }
+.option__mark { display: none; font-size: var(--text-small); font-weight: var(--weight-bold); }
+.option__input:hover + .option__body { background: var(--color-bg); }
+.option__input:checked + .option__body { box-shadow: inset 0 0 0 var(--border-width) var(--color-border-input); border-width: var(--border-width); } /* 2px border + 2px inset = 4px heavy edge */
+.option__input:checked + .option__body .option__mark { display: block; } /* "✓ Selected" text */
+.option__input:focus-visible + .option__body { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-gap); }
+.option__input:disabled + .option__body { background: var(--color-decor); color: var(--color-text-muted); border-style: dashed; cursor: not-allowed; }
+
+/* ---------- Segmented / swatches / sizes (same radio pattern, compact) ---------- */
+.segmented { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.segmented__item { position: relative; }
+.segmented__input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segmented__label {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--tap-min); min-width: var(--tap-min); padding: var(--space-2) var(--space-4);
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width) solid var(--color-border-input); border-radius: var(--radius-sm); font-weight: var(--weight-medium);
+}
+.segmented__input:hover + .segmented__label { background: var(--color-decor); }
+.segmented__input:checked + .segmented__label { background: var(--color-inverse-bg); color: var(--color-on-inverse); }
+.segmented__input:checked + .segmented__label::before { content: "\2713"; }
+.segmented__input:focus-visible + .segmented__label { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-gap); }
+.segmented__input:disabled + .segmented__label, .segmented__item.is-soldout .segmented__label {
+  background: var(--color-decor); color: var(--color-text-muted); border: var(--border-width) dashed var(--color-text-muted); cursor: not-allowed;
+}
+/* Strike the NAME only; "Sold out" stays readable. Markup: <span class="segmented__name">Natural</span> <span class="segmented__sold">Sold out</span> */
+.segmented__input:disabled + .segmented__label .segmented__name, .segmented__item.is-soldout .segmented__name { text-decoration: line-through; }
+.segmented__sold { font-size: var(--text-small); }
+/* Colour swatch: provider's actual garment hex via inline --swatch (product data, not UI palette), 2px Ink ring, name always in words.
+   .swatch--lg = 44px circle (standalone swatch pickers); default 24px sits inside a segmented label. */
+.swatch { width: 1.5rem; height: 1.5rem; border-radius: var(--radius-round); background: var(--swatch, var(--color-surface)); border: var(--border-width) solid var(--color-border); flex: none; }
+.swatch--lg { width: var(--tap-min); height: var(--tap-min); }
+
+/* ---------- Product card (ideas grid, design results). No card chrome, no shadow: Fog tile, same crop, one price line. ---------- */
+.product-card { display: flex; flex-direction: column; gap: var(--space-2); color: var(--color-text); text-decoration: none; }
+.product-card__media { position: relative; background: var(--color-decor); aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; } /* tee shown as-is: no filter, blend or overlay */
+.product-card__media img, .product-card__media svg { width: 100%; height: 100%; object-fit: contain; }
+.product-card__label { font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); } /* "For mum: her garden" */
+.product-card__title { font-weight: var(--weight-bold); }
+.product-card__price { font-family: var(--font-display); font-weight: var(--weight-heading); font-variation-settings: var(--display-stretch); font-variant-numeric: tabular-nums; }
+.product-card:hover .product-card__title { background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 0.5em no-repeat; }
+/* Preview tee card (Preview screen): the one place a card gets Ink outline + hard shadow */
+.product-card--preview .product-card__media { border: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-hard); }
+
+/* ---------- Product / design result card ---------- */
+.result-card { position: relative; display: block; }
+.result-card .option__body { padding: var(--space-2); }
+.result-card--skeleton .option__thumb { background: var(--color-decor); animation: shimmer 1.6s var(--ease) infinite alternate; }
+.result-card--blocked .option__body { border-style: dashed; }
+@keyframes shimmer { from { opacity: 1; } to { opacity: 0.55; } }
+.result-card__enlarge { position: absolute; top: var(--space-2); right: var(--space-2); z-index: 1; }
+
+/* ---------- Shirt mockup preview ---------- */
+.mockup { position: relative; background: var(--color-decor); border-radius: var(--radius-sm); overflow: hidden; } /* Fog only: White/Natural tees read; Sulphur never casts onto garments */
+.mockup__img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--color-decor); transition: opacity var(--duration-base) var(--ease); }
+.mockup__badge { position: absolute; left: var(--space-3); bottom: var(--space-3); } /* delivery tape; never over the design */
+.mockup--error .mockup__img { opacity: 0.6; }
+
+/* ---------- Tape badge (delivery date, callouts). Solid Sulphur, notched ends, 2px Ink outline, Ink text. MAX ONE PER SCREEN. ---------- */
+.tape, .badge-date {
+  --tape-notch: 6px;
+  --tape-clip: polygon(0 0, 100% 0, calc(100% - var(--tape-notch)) 50%, 100% 100%, 0 100%, var(--tape-notch) 50%);
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-1) calc(var(--space-3) + var(--tape-notch));
+  color: var(--color-on-tag); font-family: var(--font-label); font-size: var(--text-small); line-height: var(--lh-small); font-weight: var(--weight-bold);
+}
+.tape::before, .badge-date::before, .tape::after, .badge-date::after { content: ""; position: absolute; z-index: -1; clip-path: var(--tape-clip); }
+.tape::before, .badge-date::before { inset: 0; background: var(--color-border); }                              /* Ink outline layer */
+.tape::after, .badge-date::after { inset: var(--border-width) 0; background: var(--color-tag-bg); }           /* Sulphur fill layer */
+
+/* ---------- Price display ---------- */
+.price-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.price, .price-row__amount { font-family: var(--font-display); font-weight: var(--weight-heading); font-variation-settings: var(--display-stretch); font-size: var(--text-price); line-height: var(--lh-price); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-heading); }
+.price-row__note { font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); }
+.price-row--total { border-top: var(--border-width) solid var(--color-border); padding-top: var(--space-3); }
+
+/* ---------- Notice / banner ---------- */
+.notice {
+  display: flex; gap: var(--space-3); padding: var(--space-4);
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width) solid var(--notice-color, var(--color-text)); border-radius: var(--radius-sm);
+}
+.notice__icon { flex: none; font-weight: var(--weight-bold); color: var(--notice-color, var(--color-text)); } /* put icon glyph here, aria-hidden */
+.notice__title { font-weight: var(--weight-bold); color: var(--notice-color, var(--color-text)); }
+.notice__body > * + * { margin-top: var(--space-2); }
+.notice--info, .notice--success, .notice--warning { --notice-color: var(--color-text); } /* no colour of their own: Ink + icon + words */
+.notice--error, .notice--moderation { --notice-color: var(--color-error); }
+.notice--moderation { background: var(--color-bg); } /* kind, firm: title + one clause + next step buttons */
+.notice--inverse { background: var(--color-inverse-bg); color: var(--color-on-inverse); border-color: var(--color-inverse-bg); --notice-color: var(--color-on-inverse); } /* cut-off banner */
+
+/* ---------- Bottom sheet (email unlock) ---------- */
+.sheet-backdrop { position: fixed; inset: 0; background: rgb(20 20 20 / 0.6); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.sheet {
+  width: 100%; max-width: var(--content-max); max-height: 90vh; overflow: auto;
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: var(--space-6) var(--page-gutter) calc(var(--space-6) + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-soft); animation: sheet-in var(--duration-slow) var(--ease);
+}
+.sheet__header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-4); }
+.sheet__close { min-width: var(--tap-min); min-height: var(--tap-min); background: transparent; border: 0; font-size: var(--text-h2); }
+@keyframes sheet-in { from { transform: translateY(2rem); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 48em) { .sheet-backdrop { align-items: center; } .sheet { border-radius: var(--radius-lg); } }
+
+/* ---------- Progress / generating ---------- */
+.progress { display: grid; gap: var(--space-2); }
+.progress__track { height: 0.75rem; background: var(--color-decor); border: var(--border-width) solid var(--color-border); overflow: hidden; }
+.progress__bar { height: 100%; width: var(--progress, 0%); background: var(--color-text); transition: width var(--duration-base) var(--ease); }
+.progress__label { font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); }
+/* Indeterminate: used only when no real percentage exists (generating). Never fake percentages. Loops max 5s then rests (WCAG 2.2.2): set animation-iteration-count in JS/markup. */
+.progress--indeterminate .progress__bar { width: 40%; animation: slide 1.4s var(--ease) infinite alternate; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(150%); } }
+
+/* ---------- Basket line item ---------- */
+.line-item { display: grid; grid-template-columns: 5rem 1fr; gap: var(--space-3); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-3); box-shadow: var(--shadow-soft); }
+.line-item__thumb { width: 5rem; aspect-ratio: 4 / 5; object-fit: contain; background: var(--color-decor); border-radius: var(--radius-sm); }
+.line-item__meta { font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); }
+.line-item__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.line-item--removed { grid-template-columns: 1fr auto; align-items: center; background: var(--color-bg); box-shadow: none; border-style: dashed; }
+.stepper { display: inline-flex; align-items: center; gap: var(--space-1); }
+.stepper__value { min-width: var(--tap-min); text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---------- Form error summary ---------- */
+.error-summary { padding: var(--space-4); background: var(--color-surface); color: var(--color-text); border: var(--border-width-heavy) solid var(--color-error); border-radius: var(--radius-sm); }
+.error-summary__title { color: var(--color-error); font-weight: var(--weight-bold); }
+.error-summary__list { margin-top: var(--space-2); padding-left: var(--space-5); list-style: disc; }
+.error-summary__list a { color: var(--color-error); } /* brick on white 6.5 */
+
+/* ---------- Header with step indicator ---------- */
+.header { background: var(--color-bg); border-bottom: var(--border-width) solid var(--color-border); }
+.header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); max-width: var(--content-max-wide); margin: 0 auto; padding: var(--space-2) var(--page-gutter); min-height: 3.5rem; }
+/* Compact wordmark: one line, uppercase, the last word ("There") in .wordmark__accent on a Sulphur bar nudged 0.04em down-right of its text box. Ink text on Sulphur. Min 88px wide. Never animated, rotated or shadowed. */
+.wordmark { isolation: isolate; font-family: var(--font-display); font-weight: var(--weight-heading); font-variation-settings: var(--display-stretch); text-transform: uppercase; font-size: 1.25rem; line-height: 1.5rem; color: var(--color-text); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--tap-min); }
+.wordmark:hover { background: none; }
+.wordmark__accent { position: relative; z-index: 0; margin-left: 0.25em; padding: 2px 4px; color: var(--color-on-tag); }
+.wordmark__accent::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-tag-bg); transform: translate(0.04em, 0.04em); }
+.header__basket { min-height: var(--tap-min); min-width: var(--tap-min); display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-text); }
+.steps { max-width: var(--content-max-wide); margin: 0 auto; padding: var(--space-2) var(--page-gutter) var(--space-3); }
+.steps__text { font-size: var(--text-small); line-height: var(--lh-small); font-weight: var(--weight-bold); } /* "Step 2 of 3 Choose" visible text */
+.steps__list { display: flex; gap: var(--space-1); margin-top: var(--space-2); }
+.steps__item { flex: 1; height: 0.375rem; background: var(--color-decor); }
+.steps__item[aria-current="step"], .steps__item.is-done { background: var(--color-text); } /* decor bars; text above carries meaning */
+.footer { background: var(--color-inverse-bg); color: var(--color-on-inverse); padding: var(--space-6) var(--page-gutter); }
+.footer a { color: var(--color-on-inverse); }
+.footer a:hover { background: none; color: var(--color-accent-on-inverse); }
+
+/* ---------- Icons: inline SVG, currentColor, aria-hidden ---------- */
+.icon { width: 1.5rem; height: 1.5rem; flex: none; }
+.icon--sm { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- Checkbox ---------- */
+.check { display: flex; gap: var(--space-3); align-items: flex-start; min-height: var(--tap-min); cursor: pointer; }
+.check__input { width: 1.5rem; height: 1.5rem; margin: var(--space-1) 0 0; accent-color: var(--ink); flex: none; }
+
+/* ---------- Select (native <select class="field__control field__control--select">) ---------- */
+.field__control--select {
+  appearance: none; padding-right: var(--space-10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right var(--space-3) center; background-size: 1.25rem;
+}
+
+/* ---------- Date input (Day / Month / Year, three .field with label above each) ---------- */
+.date-input { display: flex; gap: var(--space-3); }
+.date-input .field__control { width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.date-input .date-input__year { width: 6rem; }
+
+/* ---------- Inline field (input + button on one row, e.g. postcode + Find address) ---------- */
+.inline-field { display: flex; gap: var(--space-2); align-items: flex-end; }
+.inline-field .field { flex: 1; }
+
+/* ---------- Shirt art: inline <symbol id="tshirt"> + design overlay; recolour via --shirt (garment hex = product data) ----------
+   Markup: <div class="shirt-art" style="--shirt:#hex" role="img" aria-label="..."><svg class="shirt-art__shirt"><use href="#tshirt"/></svg><img class="shirt-art__design" alt=""></div>
+   Add .shirt-art--chest for Small on chest. Use inside .mockup, .line-item, hero. Never filter/blend/overlay. */
+.shirt-art { position: relative; display: block; aspect-ratio: 600 / 640; color: var(--shirt, var(--color-surface)); }
+.shirt-art__shirt { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shirt-art__design { position: absolute; left: 31.667%; top: 21.094%; width: 36.667%; aspect-ratio: 1; }
+.shirt-art--chest .shirt-art__design { left: 39.167%; top: 20.313%; width: 18.333%; }
+.line-item .shirt-art { width: 5rem; background: var(--color-decor); border-radius: var(--radius-sm); }
+
+/* ---------- How it works (numbered steps; numeral in Display face, on a Sulphur square with Ink outline) ---------- */
+.how { counter-reset: how; display: grid; gap: var(--space-4); }
+.how__step { counter-increment: how; display: grid; grid-template-columns: var(--tap-min) 1fr; gap: var(--space-3); align-items: start; }
+.how__step::before {
+  content: counter(how); display: grid; place-items: center; width: var(--tap-min); height: var(--tap-min);
+  background: var(--color-tag-bg); color: var(--color-on-tag); border: var(--border-width) solid var(--color-border);
+  font-family: var(--font-display); font-weight: var(--weight-heading); font-variation-settings: var(--display-stretch); font-size: var(--text-h3);
+}
+.how__step p { padding-top: var(--space-2); }
+
+/* ---------- Idea / example card (whole card is one link): flat, Fog thumb, no shadow ---------- */
+.idea-card { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; padding: 0; text-decoration: none; color: var(--color-text); background: transparent; border: 0; }
+.idea-card:hover { color: var(--color-text); background: transparent; }
+.idea-card__thumb { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--color-decor); }
+.idea-card__title { font-weight: var(--weight-bold); flex: 1; }
+.idea-card:hover .idea-card__title { background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 0.5em no-repeat; }
+.idea-card__action { color: var(--color-link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: var(--weight-bold); }
+
+/* ---------- Express pay (prototype only: buttons say "Not in this test") ---------- */
+.express { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.express .btn { flex-direction: column; gap: 0; padding-inline: var(--space-3); }
+.express__na { font-size: var(--text-small); line-height: var(--lh-small); font-weight: var(--weight-regular); }
+
+/* ---------- Signature motion hooks (opt-in classes; JS toggles .is-playing; all durations from tokens) ---------- */
+/* Tilt: the one oversized word leans back, overshoots forward, settles (~600ms). Transform only, so the line never reflows (CLS 0).
+   Wrap the word in an inline-block; JS adds .is-playing on pointer enter / tap / CTA press, removes it on animationend. No font axes used. */
+.tilt { display: inline-block; white-space: nowrap; transform-origin: 50% 100%; }
+.tilt.is-playing {
+  animation:
+    tilt-lean var(--tilt-lean) var(--ease-tilt-lean) forwards,
+    tilt-settle var(--tilt-settle) var(--ease-tilt-settle) var(--tilt-lean) forwards;
+}
+@keyframes tilt-lean { to { transform: perspective(var(--tilt-perspective)) rotateX(var(--tilt-angle)); } }
+@keyframes tilt-settle {
+  0% { transform: perspective(var(--tilt-perspective)) rotateX(var(--tilt-angle)); }
+  60% { transform: perspective(var(--tilt-perspective)) rotateX(var(--tilt-overshoot)); }
+  100% { transform: perspective(var(--tilt-perspective)) rotateX(0deg); }
+}
+/* Nod: character rotation, 2 nods */
+@keyframes nod { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(var(--nod-angle)); } }
+.nod.is-playing { animation: nod calc(var(--nod-step) * 2) var(--ease-nod) 2; }
+/* Peek: slide up/duck down is composed in JS from --peek-* tokens; character is pointer-events: none */
+.peek { pointer-events: none; }
+
+/* ---------- Motion safety (components using literal animations) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn__spinner, .progress--indeterminate .progress__bar, .result-card--skeleton .option__thumb, .sheet, .tilt.is-playing, .nod.is-playing { animation: none; }
+  .btn__spinner { border-right-color: currentColor; border-style: dotted; } /* static indicator */
+  .progress--indeterminate .progress__bar { width: 100%; opacity: 0.5; }
+  .btn--primary:active { transform: none; }
+  .tilt.is-playing { background: var(--pink); transition: none; } /* instant Sulphur swap (Ink text on Sulphur 13.1); JS removes .is-playing after --tilt-flash (200ms) */
+}

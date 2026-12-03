@@ -1,0 +1,8 @@
+{
+  "crons": [{ "path": "/api/cron/cleanup", "schedule": "17 3 * * *" }],
+  "functions": {
+    "pages/api/draw.js": { "maxDuration": 120 },
+    "pages/api/webhook.js": { "maxDuration": 120 },
+    "pages/api/admin/approve.js": { "maxDuration": 120 }
+  }
+}

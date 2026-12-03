@@ -1,0 +1,53 @@
+/* Prototype-only additions (not part of the design system): toast, lightbox, demo panel, reduced motion.
+   Tokens only. */
+.lightbox__img { width: 100%; max-width: 28rem; margin: 0 auto; aspect-ratio: 1; object-fit: contain; background: var(--color-decor); border-radius: var(--radius-md); }
+#toast { position: fixed; left: var(--page-gutter); right: var(--page-gutter); bottom: 6.5rem; z-index: 70; display: flex; justify-content: center; pointer-events: none; }
+#toast .notice { pointer-events: auto; max-width: 28rem; }
+.view-focus:focus { outline: none; }
+h1[tabindex="-1"]:focus { outline: none; }
+h1[tabindex="-1"]:focus-visible { box-shadow: var(--focus-ring); }
+.sticky-bar__inner > div > .t-small { margin-top: var(--space-1); text-align: center; }
+.pay-error { margin-bottom: 0; }
+.demo-toggle {
+  position: fixed; right: 0; top: 40%; z-index: 80; min-height: var(--tap-min); min-width: var(--tap-min);
+  background: var(--color-inverse-bg); color: var(--color-on-inverse); border: 0; border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  padding: 0 var(--space-3); font-weight: var(--weight-semibold); font-size: var(--text-small);
+}
+.demo-panel {
+  position: fixed; right: 0; top: 0; bottom: 0; width: min(100%, 22rem); z-index: 90; overflow: auto;
+  background: var(--color-surface); color: var(--color-text); border-left: var(--border-width-strong) solid var(--color-text);
+  padding: var(--space-4); box-shadow: var(--shadow-soft);
+}
+.demo-panel h2 { font-size: var(--text-h3); line-height: var(--lh-h3); font-family: var(--font-body); }
+.demo-panel h3 { font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); margin-top: var(--space-4); margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.demo-panel .demo-grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.demo-panel .demo-grid .btn { min-height: var(--tap-min); padding: var(--space-1) var(--space-3); font-size: var(--text-small); }
+.demo-panel__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-2); }
+.demo-panel__note { font-size: var(--text-small); color: var(--color-text-muted); margin-top: var(--space-2); }
+.demo-flags { font-size: var(--text-small); margin-top: var(--space-3); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Classes replacing former inline styles */
+.pi0 { padding-inline: 0; }
+.qty-btn { padding: 0; }
+.row--tight { gap: 0; }
+.row--top { align-items: flex-start; }
+.col-half { flex: 1; min-width: 11rem; }
+.progress--grow { flex: 1; }
+.field__hint--flush { margin: 0; }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.upload__thumb--ph, .input-summary__thumb--ph { display: grid; place-items: center; }
+.upload__thumb--ph { background: var(--color-decor); color: var(--color-text-muted); }
+.line-item--flat { box-shadow: none; padding: 0; }
+.field__control--upper { text-transform: uppercase; }
+.shirt-art { transition: transform var(--duration-base) var(--ease); transform-origin: 50% 40%; }
+
+/* Motion hook: Nod (add to bag). #nod-stan lives outside #app so re-renders don't reset it. Hidden by default ([hidden]);
+   the prototype engineer shows it and toggles .is-playing (base.css .nod). Never covers the bag link or the sticky bar; no pointer events. */
+.nod-stan { position: fixed; z-index: 60; right: var(--page-gutter); bottom: 7.5rem; width: 3.5rem; pointer-events: none; transform-origin: 50% 92%; }
+.nod-stan .nod__art { display: block; width: 100%; height: auto; }
+@media (min-width: 48em) { .nod-stan { top: 5.5rem; bottom: auto; right: calc(var(--page-gutter) + var(--space-2)); width: 4rem; } }

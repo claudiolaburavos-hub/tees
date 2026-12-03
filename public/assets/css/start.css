@@ -1,0 +1,158 @@
+/* Create screen v4: two clear starting paths, a numbered text step, live AI drawing. Tokens only. */
+.step-legend { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--text-h3); line-height: var(--lh-h3); letter-spacing: var(--tracking-heading); margin-bottom: var(--space-3); padding: 0; }
+.step-num { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-round); background: var(--color-text); color: var(--color-bg); font-family: var(--font-text); font-size: var(--text-small); font-weight: var(--weight-bold); flex: none; }
+
+.start-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.start-card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); min-height: 9.5rem; background: var(--color-surface); border: var(--border-width-strong) solid var(--color-border); border-radius: var(--radius-lg); cursor: pointer; transition: border-color var(--duration-fast) var(--ease), background var(--duration-fast) var(--ease); }
+.start-card:hover { border-color: var(--color-text); }
+.start-card__input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.start-card__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-md); background: var(--color-decor); color: var(--color-text); }
+.start-card__icon .icon { width: 1.5rem; height: 1.5rem; }
+.start-card__text { display: flex; flex-direction: column; gap: var(--space-1); }
+.start-card__title { font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--text-h3); line-height: var(--lh-h3); letter-spacing: var(--tracking-heading); }
+.start-card__desc { font-size: var(--text-small); line-height: var(--lh-small); color: var(--color-text-muted); }
+.start-card__mark { position: absolute; top: var(--space-3); right: var(--space-3); display: none; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-round); background: var(--color-selected); color: var(--color-on-action); }
+.start-card:has(.start-card__input:checked) { border: var(--border-width-heavy) solid var(--color-selected); padding: calc(var(--space-4) - 1px); }
+.start-card:has(.start-card__input:checked) .start-card__icon { background: var(--color-selected); color: var(--color-on-action); }
+.start-card:has(.start-card__input:checked) .start-card__mark { display: grid; }
+.start-card:has(.start-card__input:focus-visible) { box-shadow: var(--focus-ring); }
+
+.start-panel { padding: var(--space-4); background: var(--color-decor); border-radius: var(--radius-lg); }
+.start-panel .field__control, .start-panel .upload { background: var(--color-surface); }
+
+.cap-toggle .segmented__label { min-width: 8rem; }
+.ai-note { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--color-text-muted); }
+.ai-note .icon { flex: none; margin-top: 0.15rem; }
+
+/* Live drawing cards */
+.gen-card__slot { display: block; width: 100%; }
+.results .gen-card .gen-card__slot { width: 9rem; flex: none; }
+.gen-card__slot:not(.is-done) .option__thumb { display: block; animation: gen-pulse 1.4s var(--ease) infinite alternate; }
+.gen-card__slot.is-done .option__thumb { object-fit: contain; animation: gen-in var(--duration-slow) var(--ease); }
+.gen-card__fail { display: grid !important; place-items: center; padding: var(--space-3); text-align: center; font-size: var(--text-small); color: var(--color-text-muted); animation: none !important; }
+.result-card .option__thumb[src^="data:image/svg"] { object-fit: contain; background: var(--color-surface); }
+@keyframes gen-pulse { from { opacity: .55; } to { opacity: 1; } }
+@keyframes gen-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 30em) { .start-cards { grid-template-columns: 1fr; } .start-card { min-height: 0; flex-direction: row; align-items: center; } }
+@media (min-width: 48em) { .results .gen-card .gen-card__slot { width: 100%; } }
+.cap-toggle + .field, .cap-toggle ~ #cap-fields, #cap-create-field { margin-top: var(--space-4); }
+
+/* Live style picker: 6 tiles, each with a sample drawing in that style */
+.style-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.style-tile { position: relative; display: flex; flex-direction: column; gap: 2px; padding: var(--space-2); background: var(--color-surface); border: var(--border-width-strong) solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; }
+.style-tile:hover { border-color: var(--color-text); }
+.style-tile__input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.style-tile__img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius-sm); background: var(--color-surface); margin-bottom: var(--space-1); }
+.style-tile__name { font-weight: var(--weight-bold); font-size: var(--text-small); line-height: var(--lh-small); }
+.style-tile__desc { font-size: 0.75rem; line-height: 1rem; color: var(--color-text-muted); }
+.style-tile:has(.style-tile__input:checked) { border: var(--border-width-heavy) solid var(--color-selected); padding: calc(var(--space-2) - 1px); }
+.style-tile:has(.style-tile__input:checked) .style-tile__name::before { content: "\2713  "; color: var(--color-selected); }
+.style-tile:has(.style-tile__input:focus-visible) { box-shadow: var(--focus-ring); }
+
+/* Products: where the print sits on each mockup (same 600×640 space as the tee) */
+.shirt-art--hoodie .shirt-art__design { left: 32%; top: 24%; width: 36%; }
+.shirt-art--hoodie.shirt-art--chest .shirt-art__design { left: 38.5%; top: 23%; width: 20%; }
+.shirt-art--hoodie.shirt-art--cap-above .shirt-art__design { top: 29%; width: 33%; left: 33.5%; }
+.shirt-art--tote .shirt-art__design { left: 28%; top: 37%; width: 44%; }
+.shirt-art--tote.shirt-art--cap-above .shirt-art__design { top: 47%; width: 38%; left: 31%; }
+.shirt-art--mug .shirt-art__design { left: 30%; top: 34%; width: 37%; }
+.shirt-art--mug.shirt-art--cap-above .shirt-art__design { top: 40%; width: 31%; left: 33%; }
+.shirt-art--mug .shirt-art__shirt, .shirt-art--tote .shirt-art__shirt { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .14)); }
+
+/* Product picker */
+.products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.product-opt { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--space-2) var(--space-1); background: var(--color-surface); border: var(--border-width-strong) solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; text-align: center; }
+.product-opt:hover { border-color: var(--color-text); }
+.product-opt__input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.product-opt__icon { width: 3.25rem; height: auto; aspect-ratio: 600 / 640; color: var(--mist); margin-bottom: var(--space-1); }
+.product-opt__name { font-weight: var(--weight-bold); font-size: var(--text-small); line-height: var(--lh-small); }
+.product-opt__price { font-size: 0.8125rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.product-opt:has(.product-opt__input:checked) { border: var(--border-width-heavy) solid var(--color-selected); padding: calc(var(--space-2) - 1px) calc(var(--space-1) - 1px); }
+.product-opt:has(.product-opt__input:checked) .product-opt__icon { color: #DCE3FF; }
+.product-opt:has(.product-opt__input:focus-visible) { box-shadow: var(--focus-ring); }
+
+/* Home: hint at the wider range around the hero tee and in step 3 */
+.hero__extra { position: absolute; z-index: 1; pointer-events: none; }
+.hero__extra .shirt-art { width: 100%; }
+.hero__extra--tote { width: 32%; left: -2%; bottom: -4%; transform: rotate(-8deg); }
+.hero__extra--mug { width: 30%; right: -1%; bottom: -6%; transform: rotate(5deg); }
+.how__extra { position: absolute; pointer-events: none; }
+.how__extra .shirt-art { width: 100%; }
+.how__extra--hoodie { width: 36%; left: 2%; bottom: 0; transform: rotate(-7deg); z-index: -1; }
+.how__extra--mug { width: 30%; right: 4%; bottom: -2%; transform: rotate(6deg); }
+@media (min-width: 48em) {
+  .hero__extra--tote { width: 13rem; left: 4%; bottom: -1rem; }
+  .hero__extra--mug { width: 12rem; right: -1rem; bottom: -2.5rem; }
+}
+.how__step--tee .how__visual { isolation: isolate; }
+
+/* Start page: one readable column; on wide screens the Draw button sits at the end of the form, not in a far corner */
+h2.step-legend { margin: 0 0 var(--space-3); }
+.buy-confirm .policy { margin: 0; }
+@media (min-width: 48em) {
+  .create-layout { display: block; max-width: 40rem; }
+  #create-form ~ .sticky-bar { position: static; border-top: 0; background: transparent; box-shadow: none; }
+  #create-form ~ .sticky-bar .sticky-bar__inner--wide { align-items: flex-start; }
+}
+@media (min-width: 48em) {
+  #create-form { padding-bottom: var(--space-4); }
+  #create-form ~ .sticky-bar { padding-top: 0; padding-bottom: var(--space-12); }
+  #create-form ~ .sticky-bar .sticky-bar__inner--wide { padding-inline: var(--page-gutter); }
+}
+
+/* Home examples: pictures only, a mug and tote sit smaller inside the same square as the tee */
+.story--example .story__media .shirt-art--mug, .story--example .story__media .shirt-art--tote { width: 70%; }
+.how__step--looks .look img { background: var(--white); }
+.style-tile__desc { font-size: 0.8125rem; line-height: 1.15rem; }
+
+/* Home: "Who's it for?" tiles. Big tap targets, each opens the maker set up for that case */
+.occasions { padding-block: var(--space-12) 0; }
+.occasions .section-intro { margin-bottom: var(--space-6); }
+.occasions__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--space-3); }
+.occ { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; min-height: 9rem; padding: var(--space-4); border-radius: var(--radius-lg); color: var(--ink); text-decoration: none; border: var(--border-width-strong) solid transparent; transition: transform var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease); }
+.occ--0 { background: var(--pink); } .occ--1 { background: #DCE3FF; } .occ--2 { background: var(--mist); }
+.occ:hover { border-color: var(--ink); transform: translateY(-2px); }
+.occ:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.occ__title { font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--text-h3); line-height: var(--lh-h3); letter-spacing: var(--tracking-heading); }
+.occ__line { font-size: var(--text-small); line-height: var(--lh-small); }
+.occ__how { margin-top: auto; display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-small); font-weight: var(--weight-bold); }
+.occ__how .icon { width: 1rem; height: 1rem; }
+@media (prefers-reduced-motion: reduce) { .occ { transition: none; } .occ:hover { transform: none; } }
+
+/* Home: questions */
+.faq { padding-block: var(--space-12); }
+.faq__list { max-width: 44rem; margin-top: var(--space-6); border-top: var(--border-width) solid var(--color-border); }
+.faq__item { border-bottom: var(--border-width) solid var(--color-border); }
+.faq__q { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; min-height: var(--tap-min); font-weight: var(--weight-bold); font-size: var(--text-body); }
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::after { content: "+"; font-size: 1.5rem; line-height: 1; flex: none; }
+.faq__item[open] .faq__q::after { content: "\2212"; }
+.faq__q:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+.faq__a { padding: 0 0 var(--space-4); max-width: var(--measure); color: var(--color-text-muted); }
+
+/* Upload step: who's in it + photo tips */
+.occ-ask { font-weight: var(--weight-bold); margin: 0; }
+.who { border: 0; margin: 0; padding: 0; }
+.who .field__label { margin-bottom: var(--space-2); }
+.who__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.who__chip { position: relative; }
+.who__input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.who__chip span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--color-surface); border: var(--border-width-strong) solid var(--color-border); font-size: var(--text-small); font-weight: var(--weight-medium); }
+.who__chip:hover span { border-color: var(--color-text); }
+.who__input:checked + span { background: var(--color-selected); border-color: var(--color-selected); color: var(--color-on-action); }
+.who__input:focus-visible + span { box-shadow: var(--focus-ring); }
+.photo-tips { padding: var(--space-3) var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); }
+.photo-tips__title { font-weight: var(--weight-bold); font-size: var(--text-small); margin: 0 0 var(--space-1); }
+.photo-tips__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); font-size: var(--text-small); }
+.photo-tips__list li { display: flex; align-items: flex-start; gap: var(--space-2); }
+.photo-tips__list .icon { flex: none; width: 1rem; height: 1rem; margin-top: 0.2rem; color: var(--color-success); }
+@media (max-width: 40em) {
+  .occasions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .occ { min-height: 0; padding: var(--space-3); gap: var(--space-1); }
+  .occ__line { font-size: 0.8125rem; line-height: 1.15rem; }
+  .occ__how { padding-top: var(--space-2); font-size: 0.8125rem; }
+}
+.occ-ask + .who { margin-top: var(--space-1); }
+.start-panel > .occ-ask { padding-bottom: var(--space-3); border-bottom: var(--border-width) solid var(--color-border); }
+.occasions__grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }

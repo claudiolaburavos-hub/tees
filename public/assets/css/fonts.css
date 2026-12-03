@@ -1,0 +1,6 @@
+/* Fonts are served from this site (no Google Fonts request, so visitors' IP addresses aren't sent to a third party). SIL Open Font License. */
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-display: swap; font-weight: 200 800; font-stretch: 75% 100%; src: url(../fonts/bricolage-grotesque-latin-standard-normal.woff2) format('woff2-variations'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-display: swap; font-weight: 100 1000; src: url(../fonts/dm-sans-latin-standard-normal.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Permanent Marker'; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/permanent-marker-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Special Elite'; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/special-elite-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Yellowtail'; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/yellowtail-latin-400-normal.woff2) format('woff2'); }

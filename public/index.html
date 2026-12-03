@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>had to be there. Your idea or photo, on a tee</title>
+<meta name="description" content="Describe a picture or upload a photo. We draw it in the style you pick and print it on a tee, hoodie, tote or mug. Printed in the UK.">
+<meta property="og:title" content="had to be there.">
+<meta property="og:description" content="Your idea or photo, on a tee. Printed in the UK.">
+<meta name="theme-color" content="#ffffff">
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/screens.css">
+<link rel="stylesheet" href="assets/css/prototype.css">
+<link rel="stylesheet" href="assets/css/v3.css?v=mod2">
+<link rel="stylesheet" href="assets/css/start.css?v=12">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Tee mockup (v3): body takes currentColor; the shade layer sits OVER the print so the ink reads as printed into the cotton. -->
+  <defs>
+    <clipPath id="tee-clip"><path d="M232 50Q300 118 368 50L458 76C504 94 548 156 568 212L472 256C466 242 458 230 452 222C458 330 462 470 462 600Q300 624 138 600C138 470 142 330 148 222C142 230 134 242 128 256L32 212C52 156 96 94 142 76Z"/></clipPath>
+    <filter id="tee-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="tee-blur-s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="tee-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 .09  0 0 0 0 .09  0 0 0 0 .09  0 0 0 .55 0"/></filter>
+    <linearGradient id="tee-side" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="tee-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient>
+  </defs>
+  <symbol id="tshirt" viewBox="0 0 600 640">
+    <path fill="currentColor" d="M232 50Q300 118 368 50L458 76C504 94 548 156 568 212L472 256C466 242 458 230 452 222C458 330 462 470 462 600Q300 624 138 600C138 470 142 330 148 222C142 230 134 242 128 256L32 212C52 156 96 94 142 76Z"/>
+    <path fill="currentColor" d="M232 50C262 36 338 36 368 50Q300 118 232 50Z"/>
+    <path fill="#000" fill-opacity=".2" d="M232 50C262 36 338 36 368 50Q300 118 232 50Z"/>
+    <path fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3" d="M244 52C268 44 332 44 356 52"/>
+  </symbol>
+  <symbol id="tshirt-shade" viewBox="0 0 600 640">
+    <g clip-path="url(#tee-clip)">
+      <rect width="600" height="640" fill="url(#tee-side)"/>
+      <rect width="600" height="640" fill="url(#tee-top)"/>
+      <g fill="none" stroke="#000" stroke-linecap="round" filter="url(#tee-blur)" stroke-opacity=".13" stroke-width="22">
+        <path d="M156 262C204 300 232 364 222 446"/><path d="M446 262C402 304 382 360 392 452"/>
+        <path d="M190 604C204 560 238 536 270 520"/><path d="M420 604C404 572 372 556 340 548"/>
+        <path d="M60 206C96 214 118 230 134 250"/><path d="M542 206C508 214 486 230 468 250"/>
+      </g>
+      <g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#tee-blur)" stroke-opacity=".32" stroke-width="18">
+        <path d="M182 250C228 296 254 362 246 440"/><path d="M420 254C380 300 360 364 368 448"/><path d="M236 600C250 566 280 548 306 536"/>
+      </g>
+      <g fill="none" stroke="#000" stroke-linecap="round" filter="url(#tee-blur-s)" stroke-opacity=".16" stroke-width="5">
+        <path d="M148 226C150 300 146 420 140 598"/><path d="M452 226C450 300 456 420 460 598"/><path d="M142 78C160 120 156 180 148 222"/><path d="M458 78C440 120 444 180 452 222"/>
+      </g>
+      <rect width="600" height="640" filter="url(#tee-grain)" opacity=".5"/>
+    </g>
+    <path fill="none" stroke="#000" stroke-opacity=".28" stroke-width="12" d="M232 50Q300 118 368 50"/>
+    <path fill="none" stroke="#000" stroke-opacity=".14" stroke-width="2" stroke-dasharray="3 4" d="M228 66Q300 136 372 66M138 590Q300 612 462 590M124 244L40 206M476 244L560 206"/>
+    <path fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2" d="M232 50Q300 118 368 50L458 76C504 94 548 156 568 212L472 256C466 242 458 230 452 222C458 330 462 470 462 600Q300 624 138 600C138 470 142 330 148 222C142 230 134 242 128 256L32 212C52 156 96 94 142 76Z"/>
+  </symbol>
+  <symbol id="p-hoodie" viewBox="0 0 600 640">
+    <path fill="currentColor" d="M196 92C184 30 236 6 300 6C364 6 416 30 404 92Q300 160 196 92Z"/>
+    <path fill="#000" fill-opacity=".14" d="M196 92C184 30 236 6 300 6C364 6 416 30 404 92Q300 160 196 92Z"/>
+    <path fill="currentColor" d="M200 84Q300 156 400 84L470 104C522 126 546 206 560 300L586 548L518 560L488 330C482 300 472 272 462 252C466 362 468 482 468 604Q300 630 132 604C132 482 134 362 138 252C128 272 118 300 112 330L82 560L14 548L40 300C54 206 78 126 130 104Z"/>
+    <path fill="url(#tee-side)" d="M200 84Q300 156 400 84L470 104C522 126 546 206 560 300L586 548L518 560L488 330C482 300 472 272 462 252C466 362 468 482 468 604Q300 630 132 604C132 482 134 362 138 252C128 272 118 300 112 330L82 560L14 548L40 300C54 206 78 126 130 104Z"/>
+    <path fill="#000" fill-opacity=".28" d="M236 80C240 46 360 46 364 80Q300 128 236 80Z"/>
+    <g fill="none" stroke="#000" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"><path d="M272 112L266 236M328 112L334 236"/><path d="M196 474H404L432 566H168Z"/><path d="M134 584Q300 608 466 584M84 540L16 528M516 540L584 528"/></g>
+    <path fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2" d="M200 84Q300 156 400 84L470 104C522 126 546 206 560 300L586 548L518 560L488 330C482 300 472 272 462 252C466 362 468 482 468 604Q300 630 132 604C132 482 134 362 138 252C128 272 118 300 112 330L82 560L14 548L40 300C54 206 78 126 130 104Z"/>
+  </symbol>
+  <symbol id="p-tote" viewBox="0 0 600 640">
+    <g fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"><path d="M214 216C214 70 290 70 290 216"/><path d="M310 216C310 70 386 70 386 216"/></g>
+    <g fill="none" stroke="#000" stroke-opacity=".16" stroke-width="22" stroke-linecap="round"><path d="M214 216C214 70 290 70 290 216"/><path d="M310 216C310 70 386 70 386 216"/></g>
+    <path fill="currentColor" d="M114 206H486L496 612H104Z"/>
+    <path fill="url(#tee-side)" d="M114 206H486L496 612H104Z"/>
+    <path fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2" d="M114 206H486L496 612H104Z"/>
+    <path fill="none" stroke="#000" stroke-opacity=".14" stroke-width="2" stroke-dasharray="3 4" d="M118 226H482"/>
+  </symbol>
+  <symbol id="p-mug" viewBox="0 0 600 640">
+    <path fill="none" stroke="currentColor" stroke-width="40" d="M440 262C548 262 548 476 440 476"/>
+    <path fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2" d="M440 242C574 242 574 496 440 496M440 282C522 282 522 456 440 456"/>
+    <path fill="currentColor" d="M120 186H460V522C460 552 436 568 406 568H174C144 568 120 552 120 522Z"/>
+    <path fill="url(#tee-side)" d="M120 186H460V522C460 552 436 568 406 568H174C144 568 120 552 120 522Z"/>
+    <ellipse cx="290" cy="186" rx="170" ry="20" fill="currentColor"/>
+    <ellipse cx="290" cy="186" rx="156" ry="13" fill="#000" fill-opacity=".14"/>
+    <path fill="none" stroke="#000" stroke-opacity=".24" stroke-width="2" d="M120 186V522C120 552 144 568 174 568H406C436 568 460 552 460 522V186"/>
+    <ellipse cx="290" cy="186" rx="170" ry="20" fill="none" stroke="#000" stroke-opacity=".24" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 9h18l-1.6 10.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9Zm5 0 4-6 4 6"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 2 20h20L12 3Z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 11v5.5M12 7.5v.01"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 7h3l2-3h6l2 3h3v13H4V7Z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-van" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8" fill="currentColor"/><circle cx="18" cy="17.5" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+</svg>
+<!-- Wordmark v3: "had to be there." Bricolage Grotesque ExtraBold outlines, full stop redrawn as a chat bubble. One mark only. Source: illustration/v3-source/wordmark.py -->
+<template id="tpl-wordmark"><svg class="wordmark__svg" aria-hidden="true" focusable="false" viewBox="-2 0 673 96"><path fill="currentColor" d="M3.6 76V48.1V6H19.8V19.2Q19.8 21.3 19.6 24.7Q19.3 28.2 18.9 32.1Q18.4 36 18 39.5Q17.5 43.1 17.2 45.5H18.1Q19 37.2 21.2 31.9Q23.4 26.7 27.2 24.2Q31 21.8 36.4 21.8Q44.9 21.8 49 27.8Q53.1 33.9 53.1 46.1V76H36.9V46.8Q36.9 41.2 35.4 38.6Q33.9 36 30.5 36Q27.5 36 25.1 38.2Q22.7 40.5 21.2 45.4Q19.8 50.3 19.8 58.1V76Z M71.3 77.4Q67.3 77.4 63.7 76Q60.1 74.6 57.8 71.4Q55.5 68.3 55.5 63Q55.5 58.1 57.4 55Q59.3 52 62.5 50.1Q65.7 48.3 69.5 47.3Q73.3 46.4 77 45.7Q82.2 44.7 84.8 44.1Q87.4 43.5 88.4 42.7Q89.3 41.9 89.3 40.5Q89.3 37.6 87.2 36.1Q85 34.6 81.5 34.6Q79.3 34.6 77.1 35.4Q74.9 36.2 73.5 38.2Q72.1 40.3 72.2 44.1L57.8 43.1Q57.6 36.8 59.7 32.6Q61.8 28.5 65.5 26.1Q69.1 23.8 73.5 22.8Q77.8 21.8 82.1 21.8Q90 21.8 95.1 24.7Q100.2 27.7 102.7 33.2Q105.1 38.8 105.1 46.7V56.1Q105.1 59.4 105.1 62.8Q105.1 66.1 105.1 69.4Q105.1 72.7 105.1 76H91.1Q91.1 72.4 91.1 68.7Q91.1 65 91.1 60.9H90.5Q90.1 65.4 87.6 69.2Q85 72.9 80.8 75.2Q76.7 77.4 71.3 77.4ZM78 65.6Q79.7 65.6 81.7 64.9Q83.6 64.3 85.4 62.8Q87.1 61.3 88.2 58.6Q89.3 56 89.3 52.1V49.7L92 49.4Q91.2 50.7 89.3 51.5Q87.5 52.3 85.2 52.8Q82.9 53.2 80.6 53.6Q78.2 54.1 76.2 54.8Q74.2 55.6 73 56.8Q71.7 58.1 71.7 60.3Q71.7 62.9 73.6 64.2Q75.4 65.6 78 65.6Z M128.1 77.4Q122.4 77.4 117.9 74.3Q113.3 71.2 110.7 64.9Q108 58.6 108 49Q108 39.9 110.4 33.8Q112.8 27.8 117.2 24.8Q121.6 21.8 127.5 21.8Q132.1 21.8 135.7 23.7Q139.2 25.6 141.5 29.7Q143.8 33.8 144.7 40.4H145.6Q145.1 37 144.6 33.7Q144.1 30.4 143.9 27.3Q143.6 24.2 143.6 21.5V6H159.8V57.4V76H145.7V59.7H145Q143.9 65.5 141.7 69.5Q139.4 73.4 136.1 75.4Q132.7 77.4 128.1 77.4ZM133.8 64.5Q135.7 64.5 137.5 63.6Q139.3 62.8 140.7 61Q142.1 59.2 143 56.5Q143.8 53.8 143.8 50.1V49.4Q143.8 46.4 143.2 44Q142.6 41.7 141.6 40Q140.6 38.4 139.3 37.3Q138 36.3 136.6 35.8Q135.1 35.3 133.7 35.3Q130.6 35.3 128.5 37.4Q126.4 39.5 125.4 42.9Q124.4 46.2 124.4 50.1Q124.4 54 125.5 57.3Q126.6 60.6 128.7 62.5Q130.8 64.5 133.8 64.5Z M204.6 77.2Q195.3 77.2 190.8 72.5Q186.2 67.7 186.2 57.7V35.8H180.4V25.6H180.7Q186.9 24.8 189.5 21.4Q192.1 18.1 192.7 11.3V11.1H202.2V23.2H214.3V36.2H202.2V56.2Q202.2 60 204.1 61.6Q205.9 63.2 208.6 63.2Q210 63.2 211.5 62.8Q213 62.4 214.3 61.7V75.8Q211.2 76.7 208.8 77Q206.4 77.2 204.6 77.2Z M240.6 77.4Q233 77.4 227.1 74.3Q221.2 71.3 217.9 65.2Q214.6 59 214.6 49.7Q214.6 40 218.1 33.8Q221.5 27.7 227.4 24.7Q233.4 21.8 240.9 21.8Q248.7 21.8 254.6 24.8Q260.4 27.9 263.6 34Q266.9 40.2 266.9 49.6Q266.9 59.3 263.4 65.4Q260 71.6 254.1 74.5Q248.1 77.4 240.6 77.4ZM241 65.5Q244.1 65.5 246.2 63.8Q248.3 62 249.4 58.6Q250.5 55.2 250.5 50.5Q250.5 45.3 249.3 41.8Q248.1 38.2 245.9 36.3Q243.6 34.4 240.4 34.4Q237.4 34.4 235.3 36.1Q233.2 37.9 232.1 41.3Q231 44.7 231 49.5Q231 57.1 233.7 61.3Q236.3 65.5 241 65.5Z M320.9 77.4Q316.4 77.4 313 75.4Q309.6 73.4 307.4 69.5Q305.1 65.5 304 59.7H303.3V76H289.2V57.4V6H305.4V21.5Q305.4 24.2 305.2 27.3Q304.9 30.4 304.5 33.7Q304 37 303.4 40.4H304.3Q305.2 33.8 307.5 29.7Q309.8 25.6 313.4 23.7Q317 21.8 321.6 21.8Q327.5 21.8 331.9 24.8Q336.2 27.8 338.6 33.8Q341 39.8 341 48.9Q341 58.6 338.4 64.9Q335.7 71.2 331.2 74.3Q326.6 77.4 320.9 77.4ZM315.2 64.5Q318.2 64.5 320.3 62.5Q322.4 60.6 323.5 57.3Q324.6 54.1 324.6 50.2Q324.6 46.3 323.6 42.9Q322.6 39.5 320.5 37.4Q318.4 35.3 315.2 35.3Q313.8 35.3 312.4 35.8Q310.9 36.3 309.7 37.3Q308.4 38.4 307.4 40Q306.4 41.7 305.8 44Q305.2 46.4 305.2 49.4V50.1Q305.2 53.8 306.1 56.5Q306.9 59.2 308.3 61Q309.7 62.8 311.5 63.6Q313.3 64.5 315.2 64.5Z M369.4 77.4Q361.9 77.4 356.9 75.2Q351.8 73.1 348.7 69.3Q345.6 65.6 344.2 60.8Q342.9 56 342.9 50.7Q342.9 45 344.4 39.8Q345.8 34.6 348.9 30.5Q351.9 26.5 356.8 24.1Q361.6 21.8 368.4 21.8Q375.2 21.8 380.1 24.1Q384.9 26.5 387.8 30.7Q390.7 34.9 391.6 40.4Q392.4 45.9 391.3 52.3L353 52.9V44.1L378.9 43.6L376.8 48.7Q377.4 44.1 376.7 40.9Q375.9 37.8 373.9 36.1Q371.9 34.5 368.4 34.5Q364.7 34.5 362.5 36.4Q360.3 38.3 359.4 41.8Q358.5 45.2 358.5 49.9Q358.5 58 361.2 61.7Q363.9 65.4 369.5 65.4Q371.9 65.4 373.5 64.8Q375.1 64.2 376.1 63Q377.1 61.9 377.5 60.2Q377.9 58.6 377.8 56.5L392.6 57.3Q392.9 60.6 392 64.1Q391 67.6 388.4 70.6Q385.8 73.6 381.2 75.5Q376.5 77.4 369.4 77.4Z M435.6 77.2Q426.3 77.2 421.8 72.5Q417.2 67.7 417.2 57.7V35.8H411.4V25.6H411.7Q417.9 24.8 420.5 21.4Q423.1 18.1 423.7 11.3V11.1H433.2V23.2H445.3V36.2H433.2V56.2Q433.2 60 435.1 61.6Q436.9 63.2 439.6 63.2Q441 63.2 442.5 62.8Q444 62.4 445.3 61.7V75.8Q442.2 76.7 439.8 77Q437.4 77.2 435.6 77.2Z M448.8 76V48.1V6H465V19.2Q465 21.3 464.8 24.7Q464.5 28.2 464.1 32.1Q463.6 36 463.2 39.5Q462.7 43.1 462.4 45.5H463.3Q464.2 37.2 466.4 31.9Q468.6 26.7 472.4 24.2Q476.2 21.8 481.6 21.8Q490.1 21.8 494.2 27.8Q498.3 33.9 498.3 46.1V76H482.1V46.8Q482.1 41.2 480.6 38.6Q479.1 36 475.7 36Q472.7 36 470.3 38.2Q467.9 40.5 466.5 45.4Q465 50.3 465 58.1V76Z M527.6 77.4Q520.1 77.4 515.1 75.2Q510 73.1 506.9 69.3Q503.8 65.6 502.5 60.8Q501.1 56 501.1 50.7Q501.1 45 502.6 39.8Q504 34.6 507.1 30.5Q510.1 26.5 515 24.1Q519.8 21.8 526.6 21.8Q533.4 21.8 538.2 24.1Q543.1 26.5 546 30.7Q548.9 34.9 549.8 40.4Q550.6 45.9 549.5 52.3L511.2 52.9V44.1L537.1 43.6L535 48.7Q535.6 44.1 534.9 40.9Q534.1 37.8 532.1 36.1Q530.1 34.5 526.6 34.5Q522.9 34.5 520.7 36.4Q518.5 38.3 517.6 41.8Q516.7 45.2 516.7 49.9Q516.7 58 519.4 61.7Q522.1 65.4 527.7 65.4Q530.1 65.4 531.7 64.8Q533.3 64.2 534.3 63Q535.3 61.9 535.7 60.2Q536.1 58.6 536 56.5L550.8 57.3Q551.1 60.6 550.2 64.1Q549.2 67.6 546.6 70.6Q544 73.6 539.4 75.5Q534.7 77.4 527.6 77.4Z M553.9 76V47.3V23.2H567.9V44.2H568.7Q569.3 35.8 571.1 30.9Q572.8 26.1 575.5 24Q578.1 22 581.4 22Q583.2 22 585.2 22.5Q587.1 23 589 24.1L588.2 42.1Q586 40.8 583.9 40.1Q581.8 39.5 579.9 39.5Q576.7 39.5 574.5 41.3Q572.3 43.1 571.2 46.6Q570 50.1 570 55.1V76Z M615.3 77.4Q607.8 77.4 602.8 75.2Q597.7 73.1 594.6 69.3Q591.5 65.6 590.2 60.8Q588.8 56 588.8 50.7Q588.8 45 590.2 39.8Q591.7 34.6 594.8 30.5Q597.8 26.5 602.7 24.1Q607.5 21.8 614.3 21.8Q621.1 21.8 626 24.1Q630.8 26.5 633.7 30.7Q636.6 34.9 637.5 40.4Q638.3 45.9 637.2 52.3L598.9 52.9V44.1L624.8 43.6L622.7 48.7Q623.3 44.1 622.6 40.9Q621.8 37.8 619.8 36.1Q617.8 34.5 614.3 34.5Q610.6 34.5 608.4 36.4Q606.2 38.3 605.3 41.8Q604.4 45.2 604.4 49.9Q604.4 58 607.1 61.7Q609.8 65.4 615.4 65.4Q617.8 65.4 619.4 64.8Q621 64.2 622 63Q623 61.9 623.4 60.2Q623.8 58.6 623.7 56.5L638.5 57.3Q638.8 60.6 637.9 64.1Q636.9 67.6 634.3 70.6Q631.7 73.6 627 75.5Q622.4 77.4 615.3 77.4Z M655.3,55 H659.3 Q667.8,55 667.8,63.5 V67.5 Q667.8,76 659.3,76 H653.8 L642.8,76.5 L648.3,70 Q646.8,68 646.8,65.5 V63.5 Q646.8,55 655.3,55 Z"/></svg></template>
+<!-- Speech-bubble brand device (one silhouette, used at 3 scales) -->
+<template id="tpl-bubble"><svg class="bubble__svg" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M78 14H322C364 14 392 42 392 84V236C392 278 364 306 322 306H176L84 354L106 306H78C36 306 8 278 8 236V84C8 42 36 14 78 14Z"/></svg></template>
+<a class="skip-link" href="#main" data-action="skip">Skip to main content</a>
+<div id="app">
+  <header class="header" id="header"></header>
+  <div id="view"></div>
+</div>
+<div class="sr-only" role="status" aria-live="polite" id="live"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="overlay"></div>
+<noscript><p style="padding:1rem">This shop needs JavaScript switched on.</p></noscript>
+<div id="demo-root" hidden></div>
+<script>window.HTBT_LIVE = true;</script>
+<script src="finish.js?v=3"></script>
+<script src="app.js?v=live2"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+/* Had To Be There - v3 identity layer ("Unofficial merch"). Loaded last.
+   Cobalt, Pink, White, Ink. One dominant colour field per section. The speech bubble is the only graphic device.
+   Homepage gets the detailed redesign; everything else inherits the new buttons, links, header, footer and type. */
+
+/* ---------- Base ---------- */
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-text); }
+h1, h2, .t-display { font-family: var(--font-display); font-weight: var(--weight-heading); font-variation-settings: var(--display-stretch); letter-spacing: var(--tracking-heading); }
+h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+a { text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+a:hover { background: none; color: var(--color-link-hover); }
+.btn--text:hover { background: none; color: var(--color-link-hover); }
+.on-cobalt { background: var(--cobalt); color: var(--white); --focus-color: var(--white); --focus-gap-color: var(--cobalt); }
+.on-cobalt a:not(.btn) { color: var(--white); }
+.on-pink { background: var(--pink); color: var(--ink); --focus-color: var(--ink); --focus-gap-color: var(--pink); }
+.on-pink .t-muted { color: var(--ink); }
+.wrap { max-width: var(--content-max-wide); margin: 0 auto; padding-inline: var(--page-gutter); }
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: var(--radius-md); box-shadow: none; border-width: 0; font-family: var(--font-text); font-weight: 600; letter-spacing: -0.005em;
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease); }
+.btn--primary { background: var(--color-action); color: var(--color-on-action); border: 0; box-shadow: none; }
+.btn--primary:hover { background: var(--color-action-hover); color: var(--color-on-action-hover); }
+.btn--primary:active, .btn--alt:active { transform: translateY(1px); box-shadow: none; }
+.btn--alt { background: var(--color-action-alt); color: var(--color-on-action-alt); }
+.btn--alt:hover { background: var(--white); color: var(--ink); }
+.btn--secondary { background: var(--white); color: var(--ink); border: var(--border-width-strong) solid var(--ink); }
+.btn--secondary:hover { background: var(--ink); color: var(--white); }
+.btn[aria-busy="true"] { background: var(--cobalt-deep); color: var(--white); }
+.btn[disabled], .btn[aria-disabled="true"] { background: var(--mist); color: var(--grey-600); border: var(--border-width) dashed var(--grey-600); }
+
+/* Selected states in the creator: cobalt ring + tick + words (never colour alone) */
+.option input:checked + .option__body, .option.is-selected .option__body, .option[aria-checked="true"] .option__body { border-color: var(--color-selected); box-shadow: inset 0 0 0 1px var(--color-selected); }
+.chip { border-radius: var(--radius-pill); border-width: 1px; }
+.chip[aria-pressed="true"], .chip.is-selected { background: var(--cobalt); color: var(--white); border-color: var(--cobalt); }
+.card, .option__body, .field__control, .upload { border-radius: var(--radius-md); }
+.tape, .badge-date { --tape-clip: none; padding: 0.2em 0.7em; border-radius: var(--radius-pill); background: var(--pink); color: var(--ink); }
+.tape::before, .tape::after, .badge-date::before, .badge-date::after { display: none; }
+.offset-fill::before, .halftone { background: none; }
+
+/* ---------- Header: white, compact, one wordmark ---------- */
+.header { background: var(--white); border-bottom: 1px solid var(--line); position: relative; z-index: 20; }
+.header__inner { min-height: 3.5rem; padding-block: var(--space-2); gap: var(--space-4); }
+.wordmark { color: var(--ink); text-decoration: none; min-height: var(--tap-min); display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 0; }
+.wordmark:hover { color: var(--ink); }
+.wordmark__svg { height: 1.375rem; width: auto; max-width: 100%; }
+.header__nav { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+.header__link { display: inline-flex; align-items: center; min-height: var(--tap-min); padding-inline: var(--space-2); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.9375rem; white-space: nowrap; border-radius: var(--radius-sm); }
+.header__link:hover { color: var(--cobalt); text-decoration: underline; }
+.header__count { display: inline; min-width: 0; height: auto; padding: 0; background: none; color: inherit; border: 0; font: inherit; }
+.header__bag.is-bumped .header__count { display: inline-block; animation: bag-bump var(--bag-bump) var(--ease-out-back); color: var(--cobalt); }
+@keyframes bag-bump { 0% { transform: scale(1); } 45% { transform: scale(1.6) translateY(-2px); } 100% { transform: scale(1); } }
+@media (max-width: 26em) {
+  .header__nav { gap: 0; }
+  .header__link { padding-inline: 0.4rem; font-size: 0.875rem; }
+  .wordmark__svg { height: 1.125rem; }
+}
+@media (max-width: 22.5em) { .header__link[data-section="how"] { display: none; } } /* 320px: How it works stays in the page */
+
+/* ---------- Tee mockup: shade sits over the print so ink reads as printed into cotton ---------- */
+.shirt-art { position: relative; display: block; aspect-ratio: 600 / 640; color: var(--shirt, #fff); }
+.shirt-art__shirt, .shirt-art__shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.shirt-art__shirt { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .16)) drop-shadow(0 3px 4px rgba(0, 0, 0, .12)); }
+.shirt-art__design { position: absolute; left: 28.5%; top: 19.5%; width: 43%; aspect-ratio: 1; mix-blend-mode: multiply; opacity: .97; }
+.shirt-art--dark .shirt-art__design { mix-blend-mode: normal; opacity: .93; }
+.shirt-art--chest .shirt-art__design { left: 38.5%; top: 20.5%; width: 20%; }
+.shirt-art__design--live svg { display: block; width: 100%; height: 100%; }
+.shirt-art__shade { mix-blend-mode: multiply; }
+.shirt-art--dark .shirt-art__shade { mix-blend-mode: normal; opacity: .9; }
+.line-item .shirt-art { background: var(--mist); border-radius: var(--radius-md); }
+
+/* ---------- Speech bubble device ---------- */
+.bubble { display: block; pointer-events: none; }
+.bubble__svg { display: block; width: 100%; height: 100%; }
+.bubble--pink { color: var(--pink); }
+.bubble--cobalt { color: var(--cobalt); }
+.bubble--white { color: var(--white); }
+
+/* ---------- Home ---------- */
+.home { overflow-x: clip; }
+.section-statement { font-size: var(--text-h2); line-height: var(--lh-h2); font-weight: 800; letter-spacing: var(--tracking-display); max-width: none; }
+.section-intro { margin-top: var(--space-2); font-size: 1.0625rem; }
+
+/* Hero: cobalt field, white type, white tee over an oversized pink bubble */
+.hero { padding: var(--space-8) 0 var(--space-10); }
+/* mobile: title, tee, then copy + action, all close together (copy uses display: contents so its children join the grid) */
+.hero__inner { max-width: var(--content-max-wide); margin: 0 auto; padding-inline: var(--page-gutter); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.hero__copy { display: contents; }
+.hero__title { order: 0; font-size: var(--text-display); line-height: var(--lh-display); letter-spacing: var(--tracking-display); font-variation-settings: var(--display-stretch-mega); color: var(--white); max-width: 11ch; position: relative; z-index: 2; }
+.hero__break { display: block; }
+.hero__media { order: 1; position: relative; margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0; }
+.hero__sub, .hero__cta, .hero__facts { order: 2; }
+.hero__sub { font-size: 1.125rem; line-height: 1.45; max-width: 26ch; }
+.hero__cta { justify-self: start; min-width: 12rem; font-size: var(--text-button); margin-top: var(--space-1); }
+.hero__facts { font-size: 0.9375rem; line-height: 1.5; font-weight: 500; }
+.hero__bubble { position: absolute; left: 6%; right: -8%; top: 2%; bottom: 10%; }
+.hero__tee { position: relative; width: min(88%, 22rem); margin: 0 auto; transform: rotate(-3deg); }
+
+/* Stories: white field, three merch examples on small bubble backdrops */
+.stories { padding-block: var(--space-12) var(--space-16); }
+.stories__grid { display: grid; gap: var(--space-10); margin-top: var(--space-8); }
+.story { display: grid; gap: var(--space-1); align-content: start; }
+.story__media { position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center; margin-bottom: var(--space-3); }
+.story__media .shirt-art { position: relative; width: 82%; transition: transform var(--duration-base) var(--ease); }
+.story__bubble { position: absolute; width: 74%; height: 62%; }
+.story__bubble--1 { left: 0; top: 6%; }
+.story__bubble--2 { right: 0; top: 2%; transform: scaleX(-1); }
+.story__bubble--3 { right: 2%; top: 8%; transform: scaleX(-1); }
+.story__title { font-size: var(--text-h3); line-height: var(--lh-h3); font-weight: 800; }
+.story__line { color: var(--grey-600); }
+.story__cta { justify-self: start; display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
+.story__cta:hover { color: var(--cobalt); }
+.story:hover .story__media .shirt-art, .story:focus-within .story__media .shirt-art { transform: translateY(-6px) rotate(-1.5deg); }
+
+/* How it works: pink field. The transformation, left to right */
+.how { padding-block: var(--space-12) var(--space-12); }
+.how__steps { display: grid; gap: var(--space-8); margin-top: var(--space-8); counter-reset: none; }
+.how__step { display: grid; gap: var(--space-3); justify-items: center; text-align: center; }
+.how__step::before { content: none; }
+.how__visual { position: relative; width: 100%; max-width: 18rem; aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.how__bubble { position: absolute; inset: 0 0 6% 0; }
+.how__note { position: relative; display: grid; gap: 0.15rem; justify-items: start; transform: rotate(-4deg); margin-top: -8%; width: 72%; }
+.how__note img:first-child { width: 100%; }
+.how__note img:nth-child(2) { width: 58%; }
+.how__looks { list-style: none; position: relative; }
+.look { position: absolute; width: 52%; aspect-ratio: 1; background: var(--white); border-radius: var(--radius-lg); padding: 4%; box-shadow: 0 6px 18px rgba(23, 23, 23, .12); display: grid; transition: transform var(--duration-slow) var(--ease); }
+.look img { width: 100%; height: 100%; }
+.look__name { position: absolute; left: 50%; bottom: -0.9rem; transform: translateX(-50%); background: var(--ink); color: var(--white); font-size: 0.75rem; font-weight: 600; line-height: 1; padding: 0.35rem 0.55rem; border-radius: var(--radius-pill); white-space: nowrap; }
+.look--1 { left: 2%; top: 14%; transform: rotate(-8deg); }
+.look--2 { left: 24%; top: 2%; transform: rotate(2deg); z-index: 2; }
+.look--3 { right: 2%; top: 18%; transform: rotate(9deg); }
+.how__step--looks:hover .look--1 { transform: rotate(-12deg) translateX(-6%); }
+.how__step--looks:hover .look--3 { transform: rotate(13deg) translateX(6%); }
+.how__step--tee .shirt-art { width: 62%; }
+.how__label { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; font-size: 1.0625rem; }
+.how__num { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--ink); color: var(--pink); font-size: 0.875rem; font-weight: 700; }
+
+/* Closer: fabric close-up + statement */
+.closer { padding-block: 0 var(--space-12); }
+.closer__inner { display: grid; gap: var(--space-8); max-width: var(--content-max-wide); margin: 0 auto; }
+.closer__fabric { margin: 0; aspect-ratio: 5 / 3; overflow: hidden; border-radius: 0 0 var(--radius-lg) 0; }
+.fabric { display: block; width: 100%; height: 100%; }
+.closer__copy { padding-inline: var(--page-gutter); display: grid; gap: var(--space-3); justify-items: start; }
+.closer__copy .btn { margin-top: var(--space-3); min-width: 12rem; }
+
+/* Footer: compact, white, thin rule */
+.footer { background: var(--white); color: var(--ink); border-top: 1px solid var(--line); padding: var(--space-6) var(--page-gutter) var(--space-8); }
+.footer a { color: var(--ink); }
+.footer a:hover { color: var(--cobalt); }
+.footer__inner { max-width: var(--content-max-wide); margin: 0 auto; display: grid; gap: var(--space-2); align-items: center; }
+.footer__inner > * + * { margin-top: 0; }
+.footer__mark { display: inline-flex; min-height: var(--tap-min); align-items: center; text-decoration: none; justify-self: start; }
+.footer__mark .wordmark__svg { height: 1.25rem; }
+.footer__line { font-family: var(--font-text); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; margin: 0; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.footer__links .link { font-size: 0.9375rem; text-decoration: none; }
+.footer__links .link:hover { text-decoration: underline; }
+
+/* ---------- Tablet / desktop ---------- */
+@media (min-width: 48em) {
+  .wordmark__svg { height: 1.75rem; }
+  .header__inner { min-height: 4.25rem; }
+  .header__nav { gap: var(--space-4); }
+  .header__link { font-size: 1rem; }
+
+  .hero { padding: var(--space-10) 0 0; }
+  .hero__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "copy media"; align-items: center; gap: var(--space-6); }
+  .hero__copy { grid-area: copy; display: grid; gap: var(--space-4); padding-bottom: var(--space-12); }
+  .hero__title { max-width: 9.5ch; margin-right: -2.5ch; }
+  .hero__sub { font-size: 1.25rem; }
+  .hero__media { align-self: end; margin: 0; }
+  .hero__bubble { left: 0; right: -12%; top: 2%; bottom: 10%; }
+  .hero__tee { width: min(100%, 34rem); margin: 0 0 -2rem auto; transform: rotate(-4deg) translateX(2%); }
+
+  .stories { padding-block: var(--space-16) var(--space-20); }
+  .stories__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+
+  .how { padding-block: var(--space-12) var(--space-16); }
+  .how__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+  .how__visual { max-width: none; }
+
+  .closer { padding-block: 0; }
+  .closer__inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: var(--space-10); max-width: none; }
+  .closer__fabric { aspect-ratio: auto; height: 100%; min-height: 22rem; border-radius: 0 var(--radius-lg) 0 0; }
+  .closer__copy { padding: var(--space-12) var(--page-gutter) var(--space-12) 0; }
+
+  .footer__inner { grid-template-columns: auto 1fr auto; gap: var(--space-6); }
+}
+@media (min-width: 80em) {
+  .hero__copy { padding-bottom: var(--space-16); }
+  .hero__tee { width: 38rem; }
+}
+
+/* ---------- The one signature moment: the shortcut route draws itself, then the print settles ---------- */
+[data-hero-tee] .hero-route-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-hero-tee] .hero-print__rest { opacity: 0; transform: translateY(6px) scale(.985); transform-origin: 50% 50%; transform-box: fill-box; }
+[data-hero-tee].is-revealing .hero-route-draw { animation: route-draw var(--reveal-draw) cubic-bezier(.45, .05, .35, 1) 150ms forwards; }
+[data-hero-tee].is-revealing .hero-print__rest { animation: print-settle var(--reveal-print) var(--ease) calc(var(--reveal-draw) + 50ms) forwards; }
+@keyframes route-draw { to { stroke-dashoffset: 0; } }
+@keyframes print-settle { to { opacity: 1; transform: none; } }
+
+/* ---------- Reduced motion: everything visible, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .story__media .shirt-art, .look, .btn { transition: none; }
+  .story:hover .story__media .shirt-art, .story:focus-within .story__media .shirt-art { transform: none; }
+  .how__step--looks:hover .look--1 { transform: rotate(-8deg); }
+  .how__step--looks:hover .look--3 { transform: rotate(9deg); }
+  .header__bag.is-bumped .header__count { animation: none; }
+}
+
+/* v2 .how list rules in base.css: neutralise for the v3 section */
+.how { display: block; counter-reset: none; }
+.how__steps .how__step { grid-template-columns: minmax(0, 1fr); counter-increment: none; }
+.how__steps .how__step p { padding-top: 0; }
+.how__note img { display: block; height: auto; }
+.section-statement, .hero__title, .story__title { text-wrap: balance; }
+
+/* State art (v3): a pink speech bubble with typing dots or a tick. No mascots. */
+.scene-bubble { position: relative; display: block; width: 7.5rem; aspect-ratio: 400 / 360; color: var(--pink); }
+.scene-bubble.scene--sm { width: 5rem; }
+.scene-bubble.confirm-hero__art { width: 9rem; }
+.scene-bubble .bubble__svg { position: absolute; inset: 0; }
+.scene-bubble__in { position: absolute; inset: 0 0 14% 0; display: grid; place-items: center; color: var(--ink); }
+.scene-bubble__in .icon { width: 40%; height: 40%; }
+.typing { display: flex; gap: 0.4rem; }
+.typing i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--ink); animation: typing 1.1s var(--ease) infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: 1; } }
+
+/* Pick a look (photo as inspiration): every look side by side */
+.look-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+@media (min-width: 48em) { .look-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); } }
+.look-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); width: 100%; height: 100%; padding: var(--space-2) var(--space-2) var(--space-3); text-align: left; font: inherit; color: var(--ink); background: var(--white); border: var(--border-width) solid var(--line); border-radius: var(--radius-lg); cursor: pointer; transition: border-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease); }
+.look-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+.look-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.look-card.is-last { border: var(--border-width-strong) solid var(--cobalt); }
+.look-card__img { width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius-md); background: var(--mist); margin-bottom: var(--space-2); }
+.look-card__name { font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--text-h3); line-height: var(--lh-h3); letter-spacing: var(--tracking-heading); }
+.look-card__desc { font-size: var(--text-small); line-height: var(--lh-small); color: var(--grey-600); }
+.look-card__go { margin-top: auto; padding-top: var(--space-2); font-size: var(--text-small); font-weight: var(--weight-semibold); color: var(--cobalt); }
+@media (prefers-reduced-motion: reduce) { .look-card:hover { transform: none; } }
+
+/* Text on the tee */
+.shirt-art__cap { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
+.shirt-art--dark .shirt-art__cap { mix-blend-mode: normal; }
+.shirt-art--cap-above .shirt-art__design { top: 26.5%; }
+.shirt-art--cap-above.shirt-art--chest .shirt-art__design { top: 25.5%; }
+.cap-group__opt { font-family: var(--font-text); font-weight: var(--weight-regular); font-size: var(--text-small); letter-spacing: 0; }
+.cap-fonts .segmented__label.cap-font { font-size: 1.0625rem; }
+.look-fams { margin-bottom: var(--space-1); }
+
+/* "Made for" occasion row under the hero: every occasion prefills an example story */
+.occasions { background: var(--white); border-bottom: var(--border-width) solid var(--line); padding: var(--space-6) 0; }
+.occasions__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.occasions__label { margin: 0; font-family: var(--font-text); font-size: var(--text-small); line-height: var(--lh-small); font-weight: var(--weight-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--grey-600); }
+.occasions__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.occasion { display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 var(--space-4); border: var(--border-width-strong) solid var(--ink); border-radius: var(--radius-pill); color: var(--ink); text-decoration: none; font-weight: var(--weight-medium); transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease); }
+.occasion:hover { background: var(--ink); color: var(--white); }
+.occasion:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+@media (max-width: 47.99em) { .occasions__label { flex-basis: 100%; } .occasion { min-height: 2.5rem; padding: 0 var(--space-3); font-size: var(--text-small); } }
